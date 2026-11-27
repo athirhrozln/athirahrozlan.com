@@ -97,7 +97,14 @@
   .proj.soon .pbody p{max-width:300px;margin:6px auto 0}
   .more{text-align:center;margin-top:32px}
   .more a{font-weight:600;font-size:14px;border-bottom:2px solid var(--ac);padding-bottom:2px}
-  @media(max-width:760px){.gallery{grid-template-columns:1fr}}
+  .proj.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .proj.featured .thumb{aspect-ratio:auto;border-bottom:0;border-right:1.5px solid var(--navy);display:flex;align-items:center;background:#131B2A}
+  .proj.featured .thumb svg{width:100%}
+  .flags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .flags .status{margin-bottom:0}
+  .feat{font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--navy);color:#fff}
+  .decisions{margin:2px 0 4px;padding-left:18px;display:grid;gap:4px;color:var(--body);font-size:14.5px}
+  @media(max-width:760px){.gallery{grid-template-columns:1fr}.proj.featured{grid-template-columns:1fr}.proj.featured .thumb{aspect-ratio:16/10;border-right:0;border-bottom:1.5px solid var(--navy)}}
 
   /* about */
   .about{padding:96px 0 40px}
@@ -200,9 +207,9 @@
   <section id="home" class="hero">
     <div class="wrap">
       <h1>Nurul Athirah Rozlan</h1>
-      <div class="role">Software Developer · Data Engineering &amp; Analytics</div>
+      <div class="role">Backend Developer · Data Engineering</div>
       <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
-      <p>Hello, I'm Tira! I build web systems and data pipelines, with a focus on aviation, energy and ESG data. This is a collection of projects from my work, my research and my free time.</p>
+      <p>Hello, I'm Tira! I build backend systems and data pipelines for IoT and operational data. Right now I'm building a monitoring platform for solar street lights. Below are projects from my work, my research and my free time.</p>
       <div class="badges">
         <span class="badge"><span class="d"></span>Open to full-time roles</span>
         <span class="badge"><span class="d"></span>Available for freelance projects</span>
@@ -227,7 +234,7 @@
 
       <div class="gallery">
         <!-- 1 Solar -->
-        <article class="proj prog" data-c="web data">
+        <article class="proj prog featured" data-c="web data de">
           <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
             <rect width="320" height="200" fill="#131B2A"/>
             <rect x="16" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="26" y="32" font-size="8" fill="#93A0B4" font-family="Source Sans 3, Arial">Online</text><rect x="26" y="40" width="56" height="8" rx="2" fill="#2DD4BF"/>
@@ -239,12 +246,19 @@
             <path d="M40 170 Q100 80 160 120 T290 90" stroke="#2A3950" stroke-width="2" fill="none"/>
           </svg><span class="ill">Illustration</span></div>
           <div class="pbody">
-            <span class="status st-prog">In progress</span>
+            <div class="flags"><span class="status st-prog">In progress</span><span class="feat">Featured project</span></div>
             <h3>Solar Street Light Monitoring Platform</h3>
             <div class="made">(Made in Laravel & MySQL, 2026, freelance)</div>
-            <div class="pcase"><p><b>Problem:</b> A hardware vendor needed one place to monitor its solar street lights for a tender, and to spot units that stop reporting.</p>
-            <p><b>What I built:</b> A multi-tenant IoT monitoring platform. A REST API takes in hourly sensor data (battery, load, solar, GPS), and status logic auto-flags units with no signal for 24 hours.</p></div>
-            <div class="tags"><span class="tag">Laravel</span><span class="tag">REST API</span><span class="tag">IoT</span><span class="tag">Dashboard</span></div>
+            <div class="pcase"><p><b>Problem:</b> A hardware vendor needed one place to monitor its solar street lights for a tender, and to spot units that stop reporting. The system has to grow from a small pilot to thousands of GSM/GPS-connected units.</p>
+            <p><b>What I built:</b> An IoT monitoring platform. A REST API takes in hourly sensor data (battery, load, solar, GPS), and a colour-coded dashboard shows the status of every unit.</p>
+            <p><b>Key design decisions:</b></p>
+            <ul class="decisions">
+              <li>Raw sensor readings are stored apart from the status the system works out, so status rules can change without touching the data.</li>
+              <li>A unit with no signal for 24 hours is flagged automatically.</li>
+              <li>Started as a single-tenant MVP to ship fast. Multi-tenant roles (Superadmin, Tenant Admin, Viewer) are the next step.</li>
+            </ul>
+            <p><b>How I use AI:</b> I build with Claude Code as an assistant. I make the design decisions and review every change before it goes in.</p></div>
+            <div class="tags"><span class="tag">Laravel</span><span class="tag">REST API</span><span class="tag">IoT</span><span class="tag">Data model</span><span class="tag">Dashboard</span></div>
           </div>
         </article>
 
@@ -362,7 +376,7 @@
         <div class="avatar" aria-hidden="true">a<span>r</span></div>
         <div class="about-txt">
           <p>I'm a <b>software developer with 3+ years of experience</b> in PHP/Laravel web applications, APIs and operational dashboards. I've worked on a Wi-Fi platform used by businesses around the world, an inventory system built from scratch, and modules of an air traffic analysis system.</p>
-          <p>I'm <b>Google Data Analytics certified</b> and I work with SQL, Python and Power BI. I'm now focused on <b>data engineering and analytics</b>, especially aviation, energy and ESG data.</p>
+          <p>I'm <b>Google Data Analytics certified</b> and I work with SQL, Python and Power BI. I'm now focused on <b>backend and data engineering for IoT and data systems</b>.</p>
           <div class="facts">
             <div class="fact"><small>Education</small><b>BSc Computer Science, UniSZA</b></div>
             <div class="fact"><small>Languages</small><b>English · Bahasa Malaysia</b></div>
@@ -374,7 +388,7 @@
 
       <div class="exp">
         <h3>Experience</h3>
-        <div class="row"><small>Jul 2026 – now</small><div><b>Freelance Laravel Developer</b> <span>· Self-employed</span><p>Web systems and dashboards for clients, including a multi-tenant IoT monitoring platform.</p></div></div>
+        <div class="row"><small>Jul 2026 – now</small><div><b>Freelance Laravel Developer</b> <span>· Self-employed</span><p>Web systems and dashboards for clients, including an IoT monitoring platform for solar street lights.</p></div></div>
         <div class="row"><small>2022 – 2026</small><div><b>Career break</b> <span>· Family</span><p>Self-study: Google Data Analytics certificate.</p></div></div>
         <div class="row"><small>2020 – 2022</small><div><b>PHP Developer</b> <span>· Synchroweb Technology</span><p>Maintained and improved Kiwire, a Wi-Fi captive-portal platform. Integrated third-party APIs and a payment gateway, and built async analytics services with PHP Swoole.</p></div></div>
         <div class="row"><small>2019 – 2020</small><div><b>Software Developer</b> <span>· Advanced Air Traffic Systems</span><p>Built an e-Inventory system, and helped migrate and redesign modules of an air traffic analysis system, including a real-time flight-tracking map.</p></div></div>
