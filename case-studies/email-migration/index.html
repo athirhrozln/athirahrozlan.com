@@ -77,6 +77,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
 a.zoom{display:block;cursor:zoom-in;border-radius:8px}
 a.zoom img{transition:box-shadow .15s}
 a.zoom:hover img{box-shadow:0 0 0 2px var(--accent)}
+.fig:has(a.zoom:hover){border-color:var(--accent)}
 .hint{font-size:13px;color:var(--muted);margin:-4px 0 12px}
 dialog.lb{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(19,27,42,.94)}
 dialog.lb::backdrop{background:rgba(19,27,42,.94)}
@@ -85,6 +86,8 @@ dialog.lb::backdrop{background:rgba(19,27,42,.94)}
 .lb-close{position:fixed;top:12px;right:12px;min-width:44px;height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #E6EBF2;background:#131B2A;color:#E6EBF2;font:600 15px var(--body-font);cursor:pointer}
 .lb-close:focus-visible{outline:2px solid #E6EBF2;outline-offset:3px}
 @media(max-width:600px){.lb-wrap{align-items:flex-start;justify-content:flex-start}}
+.lb-wrap img.vec{width:min(1440px,96vw)}
+@media(max-width:700px){.lb-wrap img.vec{width:900px}}
 </style>
 </head>
 <body>
@@ -120,7 +123,7 @@ dialog.lb::backdrop{background:rgba(19,27,42,.94)}
 
 <h2>How my script works</h2>
 <div class="fig" role="img" aria-label="Diagram: old Gmail read once over IMAP, script with 8 parallel senders and a SQLite ledger, then Gmail API import into Workspace using a service account with domain-wide delegation">
-<svg viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg">
+<a class="zoom" href="img/diagram.svg" aria-label="Open the diagram full size"><svg viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#1B2433" stroke-width="1.8"/></marker>
   <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#4A5568" stroke-width="1.8"/></marker></defs>
   <style>
@@ -160,7 +163,7 @@ dialog.lb::backdrop{background:rgba(19,27,42,.94)}
   <path class="dl" d="M835 236 L835 150"/>
   <text class="tl" x="12" y="196">Source access:</text>
   <text class="t2" x="12" y="218">app password (read only)</text>
-</svg>
+</svg></a>
 </div>
 <p>Two simple ideas made it fast:</p>
 <ol class="steps">
@@ -272,7 +275,7 @@ dialog.lb::backdrop{background:rgba(19,27,42,.94)}
     if(typeof d.showModal!=='function')return; // old browser: open image normally
     e.preventDefault();last=a;
     const src=a.querySelector('img');
-    im.src=a.getAttribute('href');im.alt=src?src.alt:'';
+    im.src=a.getAttribute('href');im.classList.toggle('vec',/\.svg$/.test(im.src));im.alt=src?src.alt:(a.getAttribute('aria-label')||'');
     d.showModal();wrap.scrollTo(0,0);
   }));
   document.getElementById('lb-close').addEventListener('click',close);

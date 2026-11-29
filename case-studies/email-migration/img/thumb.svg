@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="1280" height="800">
+<rect width="640" height="400" fill="#131B2A"/>
+<rect x="28" y="28" width="592" height="176" rx="10" fill="#38BDF8" opacity=".35"/>
+<rect x="24" y="24" width="592" height="176" rx="10" fill="#0B0F17" stroke="#5B6B82" stroke-width="1.5"/>
+<g font-family="Consolas,&quot;Cascadia Mono&quot;,Menlo,&quot;Courier New&quot;,monospace" font-size="15"><text x="44" y="70" fill="#E6EBF2">C:&#92;migrasi>python migrate.py akaun_besar.csv</text><text x="44" y="97" fill="#E6EBF2">[05:41:21] SIAP athirahrozlan20@gmail.com</text><text x="44" y="124" fill="#E6EBF2">  -&gt; test2@athirahrozlan.com:</text><text x="44" y="151" fill="#7DD3FC">  40038 berjaya, 1 gagal, 0 dilangkau, 193.5 minit</text><text x="44" y="178" fill="#E6EBF2">[05:41:21] Laporan disimpan: laporan_20261128_0541.csv</text></g>
+<rect x="28" y="230" width="372" height="150" rx="10" fill="#38BDF8" opacity=".35"/>
+<rect x="24" y="226" width="372" height="150" rx="10" fill="#FFFFFF" stroke="#C5CED9" stroke-width="1.5"/>
+<g font-family="&quot;Segoe UI&quot;,Arial,Helvetica,sans-serif" font-size="15" fill="#333333">
+<text x="44" y="256" fill="#888888" font-size="13">aisyah.rahman@athirahrozlan.com</text>
+<text x="44" y="284" fill="#0369A1" font-weight="700" font-size="17">Aisyah Rahman</text>
+<text x="44" y="306">Eksekutif Akaun</text>
+<text x="44" y="328" font-weight="700">Nurul Athirah Rozlan (SA0660375-V)</text>
+<text x="44" y="350">Tel: +60 3-8000 1001</text>
+<text x="44" y="368" fill="#0369A1" font-size="13">athirahrozlan.com</text>
+</g>
+<rect x="424" y="230" width="196" height="150" rx="10" fill="#38BDF8" opacity=".35"/>
+<rect x="420" y="226" width="196" height="150" rx="10" fill="#0B0F17" stroke="#5B6B82" stroke-width="1.5"/>
+<g font-family="Consolas,&quot;Cascadia Mono&quot;,Menlo,&quot;Courier New&quot;,monospace" font-size="14" fill="#E6EBF2">
+<text x="436" y="256" fill="#93A0B4">tandatangan.py</text>
+<text x="436" y="284">OK  aisyah.rahman</text>
+<text x="436" y="304">OK  daniel.lim</text>
+<text x="436" y="324">OK  huda.ismail</text>
+<text x="436" y="344">OK  arjun.nair</text>
+<text x="436" y="366" fill="#7DD3FC">SIAP: 4 berjaya</text>
+</g>
+</svg>
