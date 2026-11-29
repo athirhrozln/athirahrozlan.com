@@ -45,8 +45,9 @@ The WhatsApp button keeps the WhatsApp green `#25D366` so people recognise it at
 
 ## Shape and depth
 
-- **Identity motif:** the "raised" card, a 1.5px navy border with a hard navy 4px offset shadow and no blur. It is used **only** on project cards and the WhatsApp button, because those are what I want people to click.
+- **Identity motif:** the "raised" card, a 1.5px navy border with a hard navy 4px offset shadow and no blur. It is used on project cards, the WhatsApp button and case-study key numbers, because those are what I want people to click.
   - In-progress cards use an amber shadow so unfinished work stands out from completed work.
+  - Exception (29 Nov 2026, my choice): the key-number boxes at the top of a case study also use the raised card, so the headline results stand out.
   - Every other element is flat. Not everything floats.
 - **Radius:** cards 18px, buttons 10px, status badges fully round. The badges are the only pill shape, and they are small labels, not containers.
 
