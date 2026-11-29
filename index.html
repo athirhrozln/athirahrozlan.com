@@ -118,6 +118,9 @@
   .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
   .fact a{border-bottom:1px solid var(--ac-bg)}.fact a:hover{color:var(--ac);border-color:var(--ac)}
   .plink{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;border-bottom:2px solid var(--ac)}
+  .plinks{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+  .plink2{font-size:14px;font-weight:600;color:var(--muted);border-bottom:1px solid #B8C3D1}
+  .plink2:hover{color:var(--ac);border-bottom-color:var(--ac)}
   .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
   .fact small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
   .fact b{font-size:15px}
@@ -274,7 +277,7 @@
             <div class="pcase"><p><b>Problem:</b> A small business moving about 50 staff from personal Gmail to Google Workspace needed the right migration method before getting a quote.</p>
             <p><b>What I built:</b> A side-by-side test of Google's two migration tools and my own Python script (40,063 emails in 3 h 13 min, re-sync in about 10 seconds), plus a tool that sets every staff member's email signature with preview, backup and undo.</p></div>
             <div class="tags"><span class="tag">Python</span><span class="tag">Gmail API</span><span class="tag">Google Workspace</span><span class="tag">Data migration</span></div>
-            <a data-goatcounter-click="case-email-migration" class="plink" href="/case-studies/email-migration/">Read the case study</a>
+            <div class="plinks"><a data-goatcounter-click="case-email-migration" class="plink" href="/case-studies/email-migration/">Read the case study</a><a data-goatcounter-click="repo-email-migration-card" class="plink2" href="https://github.com/athirhrozln/gmail-workspace-migration" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
           </div>
         </article>
 
