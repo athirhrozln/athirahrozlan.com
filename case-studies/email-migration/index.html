@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gmail to Google Workspace Migration | Athirah Rozlan</title>
+<meta name="description" content="Case study: testing three ways to migrate Gmail to Google Workspace (Google Data Migration, IMAP import and a custom Python script), plus bulk email signatures.">
+<meta property="og:title" content="Gmail to Google Workspace: testing three ways to migrate email">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://athirahrozlan.com/case-studies/email-migration/">
+<link rel="canonical" href="https://athirahrozlan.com/case-studies/email-migration/">
+<meta name="theme-color" content="#131B2A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131B2A'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23E6EBF2'%3Ea%3Ctspan fill='%2338BDF8'%3Er%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm engineering write-up for recruiters and SME clients; numbers first, honest limits.
+   IDEA: a moving-house log: boxes (emails) leave the old house once, a ledger records each one.
+   PICTURE: pipeline diagram Gmail -> one read of All Mail -> script + ledger -> Gmail API -> Workspace.
+   COLOUR and TYPE: athirahrozlan.com DESIGN.md: white ground, navy ink, accent #0369A1, raised navy cards;
+   Bricolage Grotesque headings + Source Sans 3 body (site fonts). LAYOUT: one reading column, wide figures. */
+:root{color-scheme:light;
+  --bg:#FAFAF8;--soft:#F1F3F6;--ink:#1B2433;--body:#4A5568;--muted:#5F6B7E;--line:#E6E8EC;--navy:#131B2A;
+  --accent:#0369A1;--accent-soft:#E0F2FE;
+  --display:"Bricolage Grotesque",Arial,sans-serif;--body-font:"Source Sans 3",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body-font);overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:0 max(4vw,16px) 64px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,30px);margin-top:1.8em}
+h3{font-size:19px;margin-top:1.2em}
+p{margin:0 0 1em;max-width:70ch;color:var(--body)}
+li{color:var(--body)}
+li b,p b{color:var(--ink)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:6px}
+a[href]{cursor:pointer}
+.muted{color:var(--muted)}
+.hero{padding:48px 0 8px}
+.kicker{color:var(--muted);font-size:15px;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:var(--display);font-size:clamp(28px,4vw,36px);line-height:1.1;color:var(--accent)}
+.stat span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--muted)}
+.fig{margin:20px 0;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:16px;overflow-x:auto}
+.fig svg{display:block;min-width:640px;width:100%;height:auto}
+figure{margin:20px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:75ch}
+.pair{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.me td{background:var(--accent-soft);font-weight:600}
+.scroll{overflow-x:auto}
+ol.steps{padding-left:1.2em}ol.steps li{margin-bottom:.5em}
+.note{border-left:3px solid var(--line);padding:4px 0 4px 14px;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-size:14px;color:var(--muted)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--muted);font-weight:400}}
+
+.top{background:var(--navy)}
+.top .in{max-width:980px;margin:0 auto;padding:0 max(4vw,16px);height:64px;display:flex;align-items:center;justify-content:space-between}
+.top a{color:#E6EBF2;text-decoration:none;font-weight:600;font-size:15px}
+.top a:focus-visible{outline-color:#E6EBF2}
+.top .home{display:flex;align-items:center;gap:10px}
+.top .logo span{color:#38BDF8}
+.top .logo{width:34px;height:34px;border-radius:9px;border:2px solid #E6EBF2;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <a class="home" href="/"><span class="logo" aria-hidden="true">a<span>r</span></span>Athirah Rozlan</a>
+  <a href="/#projects">Back to projects</a>
+</div></div>
+<main>
+
+<header class="hero">
+  <p class="kicker">Case study · Google Workspace · November 2026</p>
+  <h1>Gmail to Google Workspace: testing three ways to migrate email</h1>
+  <p>A small business asked me to move about 50 staff from personal Gmail accounts to Google Workspace. Before giving them a quote, I wanted to know which migration method would work best. So I tested Google's two built-in tools, built my own Python script, and compared all three on the same mailboxes. I also built a small tool to set email signatures for all staff at once.</p>
+  <ul class="tags" aria-label="Tools">
+    <li>Python</li><li>Gmail API</li><li>IMAP</li><li>Google Cloud</li><li>Google Workspace Admin</li><li>SQLite</li>
+  </ul>
+  <div class="stats">
+    <div class="card stat"><b>40,063</b><span>emails moved from one large mailbox in 3 h 13 min (only 1 blocked by Gmail)</span></div>
+    <div class="card stat"><b>~10 seconds</b><span>to sync new emails again after the first full move</span></div>
+    <div class="card stat"><b>4 staff</b><span>given the same email signature in one run, with backup and undo</span></div>
+  </div>
+  <p class="muted" style="font-size:14px;margin-top:16px">Done in my own Google Workspace trial (athirahrozlan.com), using my own Gmail accounts and demo users. No client data was used.</p>
+</header>
+
+<h2>The problem</h2>
+<p>Google offers two free ways to bring old Gmail into Workspace. Both work, but each has a downside for an office of 50 people:</p>
+<ul>
+  <li><b>Data Migration (uses the Gmail API, Google's official way for programs to work with Gmail).</b> Fast, and staff do not share any password. But it moves <b>one account at a time</b>, and each staff member has to approve a request email within 24 hours, one after another.</li>
+  <li><b>IMAP import (IMAP is the standard way email apps read a mailbox).</b> Can move up to 100 accounts at once using app passwords (a separate 16-letter password made only for one app). But in my test it was about 20 times slower per account, and a delta sync (copying only the new emails) still scans the whole mailbox again.</li>
+</ul>
+<p>I wanted real numbers before writing the quote, and I wanted to understand how these tools work underneath.</p>
+
+<h2>How my script works</h2>
+<div class="fig" role="img" aria-label="Diagram: old Gmail read once over IMAP, script with 8 parallel senders and a SQLite ledger, then Gmail API import into Workspace using a service account with domain-wide delegation">
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="currentColor" stroke-width="1.6"/></marker></defs>
+  <style>
+    .bx{fill:var(--bg);stroke:var(--navy);stroke-width:1.5}
+    .ac{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+    .t1{font:700 16px var(--body-font);fill:var(--ink)}
+    .t2{font:400 13px var(--body-font);fill:var(--muted)}
+    .ln{color:var(--ink);stroke:currentColor;stroke-width:1.6;fill:none;marker-end:url(#a)}
+    .dl{color:var(--muted);stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4;fill:none;marker-end:url(#a)}
+  </style>
+  <rect class="bx" x="10" y="40" width="200" height="90" rx="10"/>
+  <text class="t1" x="110" y="74" text-anchor="middle">Old Gmail</text>
+  <text class="t2" x="110" y="96" text-anchor="middle">personal account</text>
+  <text class="t2" x="110" y="114" text-anchor="middle">"All Mail" + labels</text>
+  <rect class="ac" x="300" y="20" width="270" height="140" rx="10"/>
+  <text class="t1" x="435" y="50" text-anchor="middle">migrate.py</text>
+  <text class="t2" x="318" y="78">read each email once, with its labels</text>
+  <text class="t2" x="318" y="98">8 emails sent in parallel</text>
+  <text class="t2" x="318" y="118">automatic retry on Google errors</text>
+  <text class="t2" x="318" y="138">SQLite ledger: what is already done</text>
+  <rect class="bx" x="660" y="40" width="230" height="90" rx="10"/>
+  <text class="t1" x="775" y="74" text-anchor="middle">Google Workspace</text>
+  <text class="t2" x="775" y="96" text-anchor="middle">staff mailbox</text>
+  <text class="t2" x="775" y="114" text-anchor="middle">labels, stars, unread kept</text>
+  <line class="ln" x1="210" y1="85" x2="296" y2="85"/>
+  <text class="t2" x="253" y="74" text-anchor="middle">IMAP</text>
+  <line class="ln" x1="570" y1="85" x2="656" y2="85"/>
+  <text class="t2" x="613" y="74" text-anchor="middle">Gmail API</text>
+  <rect class="bx" x="300" y="210" width="270" height="70" rx="10"/>
+  <text class="t1" x="435" y="238" text-anchor="middle">Service account</text>
+  <text class="t2" x="435" y="260" text-anchor="middle">Google Cloud project, JSON key</text>
+  <rect class="bx" x="660" y="210" width="230" height="70" rx="10"/>
+  <text class="t1" x="775" y="238" text-anchor="middle">Domain-wide delegation</text>
+  <text class="t2" x="775" y="260" text-anchor="middle">3 narrow Gmail scopes</text>
+  <path class="dl" d="M435 210 L435 164"/>
+  <path class="dl" d="M775 210 L775 134"/>
+  <text class="t2" x="10" y="200">Source access: app password (read-only use)</text>
+</svg>
+</div>
+<p>Two simple ideas made it fast:</p>
+<ol class="steps">
+  <li><b>Read each email only once.</b> Google's IMAP import reads Inbox and All Mail as two separate folders, so many emails are handled twice (2,118 items for about 1,048 real emails). My script reads All Mail once and picks up each email's labels at the same time, using a Gmail-only IMAP extension (X-GM-LABELS).</li>
+  <li><b>Keep a ledger (a record of what is done).</b> Each email that arrives is saved in a small SQLite file (a simple database stored as one file). When I run the script again, it only sends new or failed emails. So a delta sync takes seconds, and if the script stops, it resumes from where it left off.</li>
+</ol>
+
+<h2>Results</h2>
+<div class="scroll">
+<table class="stack">
+  <thead><tr><th>Test</th><th>Method</th><th>Emails</th><th>Time</th><th>Delta sync (new emails only)</th></tr></thead>
+  <tbody>
+    <tr><td>Small mailbox</td><td>Google Data Migration</td><td class="n">1,047</td><td class="n">10 min 37 s</td><td>only before the job is closed</td></tr>
+    <tr><td>Small mailbox</td><td>Google IMAP import</td><td class="n">~1,048</td><td class="n">3 h 34 min</td><td class="n">2 h 48 min</td></tr>
+    <tr class="me"><td>Small mailbox</td><td>My script</td><td class="n">1,064</td><td class="n">~10.6 min*</td><td class="n">~1 s</td></tr>
+    <tr><td>Large mailbox</td><td>Google Data Migration</td><td class="n">39,919</td><td class="n">6 h 36 min</td><td>only before the job is closed</td></tr>
+    <tr class="me"><td>Large mailbox</td><td>My script</td><td class="n">40,038</td><td class="n">3 h 13 min</td><td class="n">~10 s</td></tr>
+    <tr class="me"><td>2 mailboxes at once</td><td>My script</td><td class="n">1,483</td><td class="n">6.9 min</td><td class="n">3 s</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">* Includes stopping to fix a bug (see below). After the fix, the script moved about 160 to 207 emails per minute. Google's Gmail API quota (the usage limit Google sets) allows roughly 240 imports per minute per mailbox, so this is close to the limit. These are single test runs in my own setup, so real results will vary. Email counts differ slightly because new mail arrived between tests and drafts cannot be imported (24 drafts were skipped in the large mailbox).</p>
+
+<figure>
+  <img src="img/t7b-import-done.png" alt="Terminal: large mailbox finished, 40,038 imported, 1 failed, 193.5 minutes" width="1093" height="173" loading="lazy">
+  <figcaption>Large mailbox finished: 40,038 moved, 1 failed, 193.5 minutes. The script's messages are in Malay (berjaya = done, gagal = failed, dilangkau = skipped).</figcaption>
+</figure>
+<figure>
+  <img src="img/users-demo.png" alt="Admin console user list showing two demo mailboxes at 3.78 GB each" width="1520" height="511" loading="lazy">
+  <figcaption>The same large mailbox moved with Google's tool (Aisyah Rahman) and with my script (Daniel Lim). Both ended at 3.78 GB. Each also holds the same small test mailbox. Names are demo users.</figcaption>
+</figure>
+
+<h3>What I checked after each move</h3>
+<div class="pair">
+  <ul>
+    <li>Labels and sub-labels came across (Project, Project/Client A), with the same counts as Google's own tools.</li>
+    <li>Starred, Important and unread emails stayed the same.</li>
+    <li>A test email searched by subject shows up <b>once</b>, with all three of its labels.</li>
+    <li>Running the script again adds no duplicates.</li>
+  </ul>
+  <figure style="margin:0"><img src="img/labels.png" alt="Gmail labels Project 3 and Client A 4 in the target mailbox" width="260" height="120" loading="lazy"><figcaption>Label counts match Google's own tools.</figcaption></figure>
+</div>
+
+<h2>Problems I hit, and how I solved them</h2>
+<h3>1. Google blocks service account keys by default</h3>
+<p>The script logs in as a service account (a "robot" account for programs, not a person) using a JSON key file. With domain-wide delegation (permission from the Workspace admin), this robot can act on staff mailboxes, limited to three Gmail scopes (specific permissions). But new Workspace accounts have an organisation policy (a security rule) that stops anyone from creating these keys, and being a Workspace admin was not enough. I gave myself the Organisation Policy Administrator role, turned the rule off <b>for this one project only</b>, and switch it back on when testing ends.</p>
+<figure><img src="img/org-policy-blocked.png" alt="Google Cloud dialog: service account key creation is disabled by organisation policy" width="848" height="588" loading="lazy" style="max-width:min(520px,100%)"></figure>
+
+<h3>2. Emails with emoji failed to upload</h3>
+<p>The first run failed on 3 emails with an <code>'ascii' codec</code> error. I reproduced it on a test email with an emoji, and found that the multipart upload method only handled ASCII (plain English text). I changed the script to send each email as base64 (an encoding that turns any content into safe plain text), and to use resumable upload (sending a large file in parts) for emails over 4 MB. The first run was also slow, about 25 emails per minute, so I added 8 parallel threads (8 emails sent at the same time). When I ran it again, it carried on from where it stopped and the 3 failed emails went through.</p>
+<figure><img src="img/t7-run2-done.png" alt="Terminal: resumed run finished, 914 imported, 0 failed, 150 skipped as already done, 5.7 minutes" width="1247" height="146" loading="lazy"><figcaption>The second run: 914 moved, 0 failed, 150 skipped because they were already done.</figcaption></figure>
+
+<h3>3. One email still failed, and the error was cut off</h3>
+<p>The error message was cut off behind a long URL. I changed the script to show only the HTTP error code, Google's reason and the email size. The reason was <b>"Invalid attachment"</b>: a 4.3 MB email with a file type that Gmail blocks for security. Google's Data Migration also failed on one blocked attachment in the same mailbox. This is a Gmail rule, so these emails are listed in the hand-over report instead.</p>
+<figure><img src="img/t7b-delta-reason.png" alt="Terminal: re-sync runs on the large mailbox, 0.2 minutes, failure reason HTTP 400 Invalid attachment" width="1897" height="316" loading="lazy"><figcaption>Two re-sync runs on the 40k mailbox, about 10 seconds each. The second one shows the full reason for the failed email.</figcaption></figure>
+
+<h3>4. Two mailboxes at the same time</h3>
+<p>Both accounts started within a second and ran side by side. Google returned four temporary server errors (HTTP 500). The script's retry logic waited a moment and tried again, and the run finished with 0 failures.</p>
+<figure><img src="img/t7c-two-accounts.png" alt="Terminal: two source accounts migrating at the same time with automatic retries" width="1180" height="300" loading="lazy"></figure>
+
+<h2>Part two: email signatures for all staff</h2>
+<p>With one extra scope (gmail.settings.basic), the same service account can set every staff member's Gmail signature from a simple staff list (a CSV file). I made sure it is safe to use on a real office:</p>
+<ol class="steps">
+  <li><b>Preview</b> all signatures on one page before changing anything.</li>
+  <li><b>Back up</b> each person's current signature first.</li>
+  <li><b>Apply and check</b> by reading the signature back from Gmail.</li>
+  <li><b>Undo</b> from the backup with one command if needed.</li>
+</ol>
+<div class="pair">
+  <figure style="margin:0"><img src="img/t6-preview.png" alt="Preview page with four matching signatures for demo staff" width="888" height="988" loading="lazy"><figcaption>Preview for four demo staff. If a phone number is missing, that line is left out.</figcaption></figure>
+  <div>
+    <figure style="margin:0 0 16px"><img src="img/t6-apply-log.png" alt="Terminal: four signatures applied, 0 failed, with backup and report files" width="1082" height="257" loading="lazy"><figcaption>Applied to 4 mailboxes in a few seconds, with a backup and a report.</figcaption></figure>
+    <figure style="margin:0"><img src="img/t6-compose.png" alt="Gmail compose window with the new signature added automatically" width="607" height="632" loading="lazy"><figcaption>The signature appears by itself in a new email. The undo step removed it again.</figcaption></figure>
+  </div>
+</div>
+<p class="note">Gmail adds the "--" line above signatures by itself. Each user controls this in their own settings, and it cannot be changed through the API (the programming interface), so I cover it in staff training.</p>
+
+<h2>Things a client should know</h2>
+<ul>
+  <li><b>Speed:</b> in my tests the script was faster and can move several mailboxes at once.</li>
+  <li><b>Access:</b> like Google's IMAP import, it needs an app password from each staff member. Google's Data Migration does not, so it is still the better choice when staff cannot share one.</li>
+  <li><b>Privacy:</b> emails pass through the computer running the script, so the client must agree in writing. Keys and app passwords are deleted after the project.</li>
+  <li><b>Scope:</b> email only. Drafts, contacts and calendars are not moved, and blocked attachments are listed rather than moved.</li>
+  <li><b>Still to test:</b> two mailboxes at once is not 50. At that size, internet speed and Gmail's download limits matter more, so I would start with a pilot of five accounts.</li>
+</ul>
+
+<h2>What I would do next</h2>
+<ul>
+  <li>Run the script on a small cloud server (VM), so a computer does not need to stay on overnight.</li>
+  <li>Run a pilot (a small first trial) with five real mailboxes, then decide how many to run at the same time.</li>
+  <li>Create the client hand-over report (counts, failures, blocked attachments) straight from the script's records.</li>
+</ul>
+
+<footer>
+  <p>Test data: my own Gmail accounts and demo users in a Google Workspace trial, 18 to 28 November 2026. API limits from Google's Gmail API usage limits page. Gmail's blocked file types: support.google.com/mail/answer/6590.</p>
+  <p><a href="/#projects">Back to projects</a></p>
+</footer>
+</main>
+<script data-goatcounter="https://athirahrozlan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
