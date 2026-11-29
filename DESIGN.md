@@ -47,7 +47,7 @@ The WhatsApp button keeps the WhatsApp green `#25D366` so people recognise it at
 
 - **Identity motif:** the "raised" card, a 1.5px navy border with a hard navy 4px offset shadow and no blur. It is used **only** on project cards and the WhatsApp button, because those are what I want people to click.
   - In-progress cards use an amber shadow so unfinished work stands out from completed work.
-  - Case-study key numbers (29 Nov 2026, my choice): a clear border and a soft, light shadow so they lift slightly off the page. No hard navy shadow, so they don't compete with the project cards.
+  - Case-study key numbers (29 Nov 2026, my choice): a clear border and a soft, light shadow so they lift slightly off the page. No hard navy shadow, so they don't compete with the project cards. The same soft lift is used on the "How I work" step cards on the homepage.
   - Every other element is flat. Not everything floats.
 - **Radius:** cards 18px, buttons 10px, status badges fully round. The badges are the only pill shape, and they are small labels, not containers.
 
