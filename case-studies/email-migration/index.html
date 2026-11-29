@@ -71,6 +71,17 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
 .top .home{display:flex;align-items:center;gap:10px}
 .top .logo span{color:#38BDF8}
 .top .logo{width:34px;height:34px;border-radius:9px;border:2px solid #E6EBF2;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:15px}
+a.zoom{display:block;cursor:zoom-in;border-radius:8px}
+a.zoom img{transition:box-shadow .15s}
+a.zoom:hover img{box-shadow:0 0 0 2px var(--accent)}
+.hint{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+dialog.lb{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(19,27,42,.94)}
+dialog.lb::backdrop{background:rgba(19,27,42,.94)}
+.lb-wrap{width:100%;height:100%;overflow:auto;display:flex;align-items:safe center;justify-content:safe center;padding:56px 16px 24px;cursor:zoom-out}
+.lb-wrap img{flex:none;max-width:none;width:auto;height:auto;border-radius:6px;background:#fff;cursor:default}
+.lb-close{position:fixed;top:12px;right:12px;min-width:44px;height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #E6EBF2;background:#131B2A;color:#E6EBF2;font:600 15px var(--body-font);cursor:pointer}
+.lb-close:focus-visible{outline:2px solid #E6EBF2;outline-offset:3px}
+@media(max-width:600px){.lb-wrap{align-items:flex-start;justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -93,6 +104,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
     <div class="card stat"><b>4 staff</b><span>given the same email signature in one run, with backup and undo</span></div>
   </div>
   <p class="muted" style="font-size:14px;margin-top:16px">Done in my own Google Workspace trial (athirahrozlan.com), using my own Gmail accounts and demo users. No client data was used.</p>
+  <p class="hint">Tip: click any screenshot to see it full size.</p>
 </header>
 
 <h2>The problem</h2>
@@ -167,11 +179,11 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
 <p class="note">* Includes stopping to fix a bug (see below). After the fix, the script moved about 160 to 207 emails per minute. Google's Gmail API quota (the usage limit Google sets) allows roughly 240 imports per minute per mailbox, so this is close to the limit. These are single test runs in my own setup, so real results will vary. Email counts differ slightly because new mail arrived between tests and drafts cannot be imported (24 drafts were skipped in the large mailbox).</p>
 
 <figure>
-  <img src="img/t7b-import-done.png" alt="Terminal: large mailbox finished, 40,038 imported, 1 failed, 193.5 minutes" width="1093" height="173" loading="lazy">
+  <a class="zoom" href="img/t7b-import-done.png" aria-label="Open full-size image"><img src="img/t7b-import-done.png" alt="Terminal: large mailbox finished, 40,038 imported, 1 failed, 193.5 minutes" width="1093" height="173" loading="lazy"></a>
   <figcaption>Large mailbox finished: 40,038 moved, 1 failed, 193.5 minutes. The script's messages are in Malay (berjaya = done, gagal = failed, dilangkau = skipped).</figcaption>
 </figure>
 <figure>
-  <img src="img/users-demo.png" alt="Admin console user list showing two demo mailboxes at 3.78 GB each" width="1520" height="511" loading="lazy">
+  <a class="zoom" href="img/users-demo.png" aria-label="Open full-size image"><img src="img/users-demo.png" alt="Admin console user list showing two demo mailboxes at 3.78 GB each" width="1520" height="511" loading="lazy"></a>
   <figcaption>The same large mailbox moved with Google's tool (Aisyah Rahman) and with my script (Daniel Lim). Both ended at 3.78 GB. Each also holds the same small test mailbox. Names are demo users.</figcaption>
 </figure>
 
@@ -183,25 +195,25 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
     <li>A test email searched by subject shows up <b>once</b>, with all three of its labels.</li>
     <li>Running the script again adds no duplicates.</li>
   </ul>
-  <figure style="margin:0"><img src="img/labels.png" alt="Gmail labels Project 3 and Client A 4 in the target mailbox" width="260" height="120" loading="lazy"><figcaption>Label counts match Google's own tools.</figcaption></figure>
+  <figure style="margin:0"><a class="zoom" href="img/labels.png" aria-label="Open full-size image"><img src="img/labels.png" alt="Gmail labels Project 3 and Client A 4 in the target mailbox" width="260" height="120" loading="lazy"></a><figcaption>Label counts match Google's own tools.</figcaption></figure>
 </div>
 
 <h2>Problems I hit, and how I solved them</h2>
 <h3>1. Google blocks service account keys by default</h3>
 <p>The script logs in as a service account (a "robot" account for programs, not a person) using a JSON key file. With domain-wide delegation (permission from the Workspace admin), this robot can act on staff mailboxes, limited to three Gmail scopes (specific permissions). But new Workspace accounts have an organisation policy (a security rule) that stops anyone from creating these keys, and being a Workspace admin was not enough. I gave myself the Organisation Policy Administrator role, turned the rule off <b>for this one project only</b>, and switch it back on when testing ends.</p>
-<figure><img src="img/org-policy-blocked.png" alt="Google Cloud dialog: service account key creation is disabled by organisation policy" width="848" height="588" loading="lazy" style="max-width:min(520px,100%)"></figure>
+<figure><a class="zoom" href="img/org-policy-blocked.png" aria-label="Open full-size image"><img src="img/org-policy-blocked.png" alt="Google Cloud dialog: service account key creation is disabled by organisation policy" width="848" height="588" loading="lazy" style="max-width:min(520px,100%)"></a></figure>
 
 <h3>2. Emails with emoji failed to upload</h3>
 <p>The first run failed on 3 emails with an <code>'ascii' codec</code> error. I reproduced it on a test email with an emoji, and found that the multipart upload method only handled ASCII (plain English text). I changed the script to send each email as base64 (an encoding that turns any content into safe plain text), and to use resumable upload (sending a large file in parts) for emails over 4 MB. The first run was also slow, about 25 emails per minute, so I added 8 parallel threads (8 emails sent at the same time). When I ran it again, it carried on from where it stopped and the 3 failed emails went through.</p>
-<figure><img src="img/t7-run2-done.png" alt="Terminal: resumed run finished, 914 imported, 0 failed, 150 skipped as already done, 5.7 minutes" width="1247" height="146" loading="lazy"><figcaption>The second run: 914 moved, 0 failed, 150 skipped because they were already done.</figcaption></figure>
+<figure><a class="zoom" href="img/t7-run2-done.png" aria-label="Open full-size image"><img src="img/t7-run2-done.png" alt="Terminal: resumed run finished, 914 imported, 0 failed, 150 skipped as already done, 5.7 minutes" width="1247" height="146" loading="lazy"></a><figcaption>The second run: 914 moved, 0 failed, 150 skipped because they were already done.</figcaption></figure>
 
 <h3>3. One email still failed, and the error was cut off</h3>
 <p>The error message was cut off behind a long URL. I changed the script to show only the HTTP error code, Google's reason and the email size. The reason was <b>"Invalid attachment"</b>: a 4.3 MB email with a file type that Gmail blocks for security. Google's Data Migration also failed on one blocked attachment in the same mailbox. This is a Gmail rule, so these emails are listed in the hand-over report instead.</p>
-<figure><img src="img/t7b-delta-reason.png" alt="Terminal: re-sync runs on the large mailbox, 0.2 minutes, failure reason HTTP 400 Invalid attachment" width="1897" height="316" loading="lazy"><figcaption>Two re-sync runs on the 40k mailbox, about 10 seconds each. The second one shows the full reason for the failed email.</figcaption></figure>
+<figure><a class="zoom" href="img/t7b-delta-reason.png" aria-label="Open full-size image"><img src="img/t7b-delta-reason.png" alt="Terminal: re-sync runs on the large mailbox, 0.2 minutes, failure reason HTTP 400 Invalid attachment" width="1897" height="316" loading="lazy"></a><figcaption>Two re-sync runs on the 40k mailbox, about 10 seconds each. The second one shows the full reason for the failed email.</figcaption></figure>
 
 <h3>4. Two mailboxes at the same time</h3>
 <p>Both accounts started within a second and ran side by side. Google returned four temporary server errors (HTTP 500). The script's retry logic waited a moment and tried again, and the run finished with 0 failures.</p>
-<figure><img src="img/t7c-two-accounts.png" alt="Terminal: two source accounts migrating at the same time with automatic retries" width="1180" height="300" loading="lazy"></figure>
+<figure><a class="zoom" href="img/t7c-two-accounts.png" aria-label="Open full-size image"><img src="img/t7c-two-accounts.png" alt="Terminal: two source accounts migrating at the same time with automatic retries" width="1180" height="300" loading="lazy"></a></figure>
 
 <h2>Part two: email signatures for all staff</h2>
 <p>With one extra scope (gmail.settings.basic), the same service account can set every staff member's Gmail signature from a simple staff list (a CSV file). I made sure it is safe to use on a real office:</p>
@@ -212,10 +224,10 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
   <li><b>Undo</b> from the backup with one command if needed.</li>
 </ol>
 <div class="pair">
-  <figure style="margin:0"><img src="img/t6-preview.png" alt="Preview page with four matching signatures for demo staff" width="888" height="988" loading="lazy"><figcaption>Preview for four demo staff. If a phone number is missing, that line is left out.</figcaption></figure>
+  <figure style="margin:0"><a class="zoom" href="img/t6-preview.png" aria-label="Open full-size image"><img src="img/t6-preview.png" alt="Preview page with four matching signatures for demo staff" width="888" height="988" loading="lazy"></a><figcaption>Preview for four demo staff. If a phone number is missing, that line is left out.</figcaption></figure>
   <div>
-    <figure style="margin:0 0 16px"><img src="img/t6-apply-log.png" alt="Terminal: four signatures applied, 0 failed, with backup and report files" width="1082" height="257" loading="lazy"><figcaption>Applied to 4 mailboxes in a few seconds, with a backup and a report.</figcaption></figure>
-    <figure style="margin:0"><img src="img/t6-compose.png" alt="Gmail compose window with the new signature added automatically" width="607" height="632" loading="lazy"><figcaption>The signature appears by itself in a new email. The undo step removed it again.</figcaption></figure>
+    <figure style="margin:0 0 16px"><a class="zoom" href="img/t6-apply-log.png" aria-label="Open full-size image"><img src="img/t6-apply-log.png" alt="Terminal: four signatures applied, 0 failed, with backup and report files" width="1082" height="257" loading="lazy"></a><figcaption>Applied to 4 mailboxes in a few seconds, with a backup and a report.</figcaption></figure>
+    <figure style="margin:0"><a class="zoom" href="img/t6-compose.png" aria-label="Open full-size image"><img src="img/t6-compose.png" alt="Gmail compose window with the new signature added automatically" width="607" height="632" loading="lazy"></a><figcaption>The signature appears by itself in a new email. The undo step removed it again.</figcaption></figure>
   </div>
 </div>
 <p class="note">Gmail adds the "--" line above signatures by itself. Each user controls this in their own settings, and it cannot be changed through the API (the programming interface), so I cover it in staff training.</p>
@@ -241,6 +253,27 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;font-si
   <p><a href="/#projects">Back to projects</a></p>
 </footer>
 </main>
+<dialog class="lb" id="lb" aria-label="Full-size image">
+  <button class="lb-close" id="lb-close" type="button">Close</button>
+  <div class="lb-wrap" id="lb-wrap"><img id="lb-img" alt=""></div>
+</dialog>
+<script>
+{
+  const d=document.getElementById('lb'),im=document.getElementById('lb-img'),wrap=document.getElementById('lb-wrap');
+  let last=null;
+  const close=()=>{if(d.open)d.close();if(last)last.focus()};
+  document.querySelectorAll('a.zoom').forEach(a=>a.addEventListener('click',e=>{
+    if(typeof d.showModal!=='function')return; // old browser: open image normally
+    e.preventDefault();last=a;
+    const src=a.querySelector('img');
+    im.src=a.getAttribute('href');im.alt=src?src.alt:'';
+    d.showModal();wrap.scrollTo(0,0);
+  }));
+  document.getElementById('lb-close').addEventListener('click',close);
+  wrap.addEventListener('click',e=>{if(e.target===wrap)close()});
+  d.addEventListener('cancel',e=>{e.preventDefault();close()});
+}
+</script>
 <script data-goatcounter="https://athirahrozlan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
