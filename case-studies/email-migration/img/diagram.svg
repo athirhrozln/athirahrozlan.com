@@ -5,9 +5,9 @@
   <style>
     .bx{fill:#FFFFFF;stroke:#131B2A;stroke-width:1.5}
     .ac{fill:#E0F2FE;stroke:#0369A1;stroke-width:1.8}
-    .t1{font:700 18px "Source Sans 3","Segoe UI",Arial,sans-serif;fill:#131B2A}
-    .t2{font:400 15px "Source Sans 3","Segoe UI",Arial,sans-serif;fill:#3B4656}
-    .tl{font:600 14px "Source Sans 3","Segoe UI",Arial,sans-serif;fill:#1B2433}
+    .t1{font:700 18px "Plus Jakarta Sans","Segoe UI",Arial,sans-serif;fill:#131B2A}
+    .t2{font:400 15px "Plus Jakarta Sans","Segoe UI",Arial,sans-serif;fill:#3B4656}
+    .tl{font:600 14px "Plus Jakarta Sans","Segoe UI",Arial,sans-serif;fill:#1B2433}
     .ln{stroke:#1B2433;stroke-width:1.8;fill:none;marker-end:url(#a)}
     .dl{stroke:#4A5568;stroke-width:1.6;stroke-dasharray:6 5;fill:none;marker-end:url(#b)}
   </style>

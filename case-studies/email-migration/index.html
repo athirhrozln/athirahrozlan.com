@@ -14,24 +14,24 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131B2A'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23E6EBF2'%3Ea%3Ctspan fill='%2338BDF8'%3Er%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm engineering write-up for recruiters and SME clients; numbers first, honest limits.
    IDEA: a moving-house log: boxes (emails) leave the old house once, a ledger records each one.
    PICTURE: pipeline diagram Gmail -> one read of All Mail -> script + ledger -> Gmail API -> Workspace.
-   COLOUR and TYPE: athirahrozlan.com DESIGN.md: white ground, navy ink, accent #0369A1, raised navy cards;
-   Bricolage Grotesque headings + Source Sans 3 body (site fonts). LAYOUT: one reading column, wide figures. */
+   COLOUR and TYPE: athirahrozlan.com DESIGN.md: white ground, navy ink, accent #0369A1, soft raised cards;
+   Plus Jakarta Sans for headings and body (site font). LAYOUT: one reading column, wide figures. */
 :root{color-scheme:light;
   --bg:#FAFAF8;--soft:#F1F3F6;--ink:#1B2433;--body:#4A5568;--muted:#5F6B7E;--line:#E6E8EC;--frame:#C5CED9;--navy:#131B2A;
   --accent:#0369A1;--accent-soft:#E0F2FE;
-  --display:"Bricolage Grotesque",Arial,sans-serif;--body-font:"Source Sans 3",Arial,sans-serif}
+  --display:"Plus Jakarta Sans",Arial,sans-serif;--body-font:"Plus Jakarta Sans",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body-font);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body-font);overflow-x:clip}
 main{max-width:980px;margin:0 auto;padding:0 max(4vw,16px) 64px}
-h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
 h2{font-size:clamp(24px,3vw,30px);margin-top:1.8em}
-h3{font-size:19px;margin-top:1.2em}
+h3{font-size:20px;margin-top:1.2em}
 p{margin:0 0 1em;max-width:70ch;color:var(--body)}
 li{color:var(--body)}
 li b,p b{color:var(--ink)}
@@ -44,7 +44,7 @@ a[href]{cursor:pointer}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
 .tags li{border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:14px;color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:28px 0 8px}
-.card{background:#fff;border:1px solid #B8C3D1;border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(19,27,42,.06),0 6px 16px rgba(19,27,42,.07)}
+.card{background:#fff;border:1px solid #D9DEE6;border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(19,27,42,.06),0 10px 28px -6px rgba(19,27,42,.12)}
 .stat b{display:block;font-family:var(--display);font-size:clamp(28px,4vw,36px);line-height:1.1;color:var(--accent)}
 .stat span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--muted)}
 .fig{margin:20px 0;border:1px solid var(--frame);border-radius:12px;background:#FFFFFF;padding:20px;overflow-x:auto}
@@ -79,7 +79,7 @@ a.zoom{display:block;cursor:zoom-in;border-radius:8px}
 a.zoom img{transition:box-shadow .15s}
 a.zoom:hover img{box-shadow:0 0 0 2px var(--accent)}
 .fig:has(a.zoom:hover){border-color:var(--accent)}
-.hint{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.hint{font-size:14px;color:var(--muted);margin:-4px 0 12px}
 dialog.lb{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(19,27,42,.94)}
 dialog.lb::backdrop{background:rgba(19,27,42,.94)}
 .lb-wrap{width:100%;height:100%;overflow:auto;display:flex;align-items:safe center;justify-content:safe center;padding:56px 16px 24px;cursor:zoom-out}
@@ -131,9 +131,9 @@ dialog.lb::backdrop{background:rgba(19,27,42,.94)}
   <style>
     .bx{fill:#FFFFFF;stroke:#131B2A;stroke-width:1.5}
     .ac{fill:#E0F2FE;stroke:#0369A1;stroke-width:1.8}
-    .t1{font:700 18px "Source Sans 3",Arial,sans-serif;fill:#131B2A}
-    .t2{font:400 15px "Source Sans 3",Arial,sans-serif;fill:#3B4656}
-    .tl{font:600 14px "Source Sans 3",Arial,sans-serif;fill:#1B2433}
+    .t1{font:700 16px "Plus Jakarta Sans",Arial,sans-serif;fill:#131B2A}
+    .t2{font:400 15px "Plus Jakarta Sans",Arial,sans-serif;fill:#3B4656}
+    .tl{font:600 14px "Plus Jakarta Sans",Arial,sans-serif;fill:#1B2433}
     .ln{stroke:#1B2433;stroke-width:1.8;fill:none;marker-end:url(#a)}
     .dl{stroke:#4A5568;stroke-width:1.6;stroke-dasharray:6 5;fill:none;marker-end:url(#b)}
   </style>

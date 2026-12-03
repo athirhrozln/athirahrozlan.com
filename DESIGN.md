@@ -37,19 +37,22 @@ The WhatsApp button keeps the WhatsApp green `#25D366` so people recognise it at
 
 | Use | Typeface | Reason |
 |---|---|---|
-| Headings and logo | Bricolage Grotesque 700–800 | It has character and some warmth, which adds the "bold" side without being loud. |
-| Body text and labels | Source Sans 3 400/600 | Built for reading. It stays clear at small sizes on a phone. |
+| Headings, body and labels | Plus Jakarta Sans 400–800 | One clean, rounded font for the whole site (changed 4 Dec 2026). Headings at 800 with tight spacing give the contrast; body stays at 400. |
 | Monospace | None | Removed. Monospace labels were decoration ("terminal look"), not code. |
 
 - Labels are in sentence case with normal letter spacing. No wide-tracked UPPERCASE labels.
+- **Sizes (4 Dec 2026):** body text 16px; small labels, tags, chips and footer at least 14px. No italic meta lines: the "made in" line is plain text, for example `Laravel & MySQL · 2026 · Freelance`.
+- **Reason:** few text sizes and a clear jump between heading and body read cleaner than many small grey labels.
 
 ## Shape and depth
 
-- **Identity motif:** the "raised" card, a 1.5px navy border with a hard navy 4px offset shadow and no blur. It is used **only** on project cards and the WhatsApp button, because those are what I want people to click.
-  - In-progress cards use an amber shadow so unfinished work stands out from completed work.
-  - Case-study key numbers (29 Nov 2026, my choice): a clear border and a soft, light shadow so they lift slightly off the page. No hard navy shadow, so they don't compete with the project cards. The same soft lift is used on the "How I work" step cards on the homepage.
+- **Project cards (changed 4 Dec 2026):** a thin 1px light grey border (`#D9DEE6`) with a soft, blurred shadow, so the card lifts off the page without looking heavy. On hover it rises 3px. The old hard navy offset shadow was dropped because it made the page look busy.
+  - In-progress cards use a thin amber border so unfinished work still stands out.
+- **WhatsApp button:** keeps the hard navy offset shadow. It is the one bold element, because it is the main action.
+- **Case-study key numbers** (29 Nov 2026, my choice): a clear border and a soft, light shadow so they lift slightly off the page. The same soft lift as the project cards. It is also used on the "How I work" step cards on the homepage.
   - Every other element is flat. Not everything floats.
-- **Radius:** cards 18px, buttons 10px, status badges fully round. The badges are the only pill shape, and they are small labels, not containers.
+- **Radius:** cards 18px, buttons 10px, status badges and project filters fully round.
+- **Project filter (4 Dec 2026):** wrapping pills instead of a dark scrolling bar, so every category is visible at once. Short labels on phones (All, Web, Analytics, Data Eng, Data Science) so they fit in two rows. The active pill is navy.
 
 ## Components
 
