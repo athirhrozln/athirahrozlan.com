@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131B2A'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23E6EBF2'%3Ea%3Ctspan fill='%2338BDF8'%3Er%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#131B2A; --navy2:#1B263A; --ink:#1B2433; --body:#4A5568; --muted:#5F6B7E;
@@ -23,13 +23,13 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Source Sans 3',Arial,sans-serif;font-size:17px;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+  body{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:16px;background:var(--bg);color:var(--ink);line-height:1.65}
   a{color:inherit;text-decoration:none}
   a[href],button,summary,label[for]{cursor:pointer}
   button:disabled{cursor:not-allowed}
   a:focus-visible,button:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:6px}
-  header a:focus-visible,header button:focus-visible,.filter button:focus-visible,.work-box a:focus-visible{outline-color:#E6EBF2}
-  h1,h2,h3,.sec-title,.mark,.avatar{font-family:'Bricolage Grotesque',Arial,sans-serif}
+  header a:focus-visible,header button:focus-visible,.work-box a:focus-visible{outline-color:#E6EBF2}
+  h1,h2,h3,.sec-title,.mark,.avatar{font-family:'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:-.02em}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
   section{scroll-margin-top:72px}
 
@@ -57,7 +57,7 @@
   .hero .role{font-size:18px;font-weight:600;color:var(--ac);margin-top:10px}
   .hero p{max-width:620px;margin:16px auto 0;color:var(--body);font-size:17px}
   .badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
-  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
   .badge .d{width:8px;height:8px;border-radius:50%;background:#10B981}
   .cta{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card);transition:.15s}
@@ -66,46 +66,47 @@
   .btn-dark:hover{background:#0B1220}
 
   /* filter bar */
-  .filter{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;background:var(--navy);border-radius:12px;padding:8px;margin:24px auto 36px;max-width:900px}
-  .filter button{font:inherit;font-size:14px;font-weight:600;color:#A9B4C6;background:none;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
-  .filter button:hover{color:#fff}
-  @media(max-width:720px){.filter{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-left:-8px;margin-right:-8px}.filter button{white-space:nowrap;flex:none;padding:9px 12px;font-size:12px}}
-  .filter button.on{background:var(--ac-l);color:var(--navy)}
+  .filter{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:28px auto 36px;max-width:900px}
+  .filter button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid #D9DEE6;padding:9px 16px;border-radius:99px;cursor:pointer;transition:.15s}
+  .filter button:hover{border-color:var(--ink)}
+  
+.filter .ls{display:none}@media(max-width:560px){.filter{gap:6px}.filter button{padding:8px 14px}.filter .lf{display:none}.filter .ls{display:inline}}
+  .filter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 
   /* gallery */
-  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
-  .proj{background:var(--card);border:1.5px solid var(--navy);border-radius:18px;overflow:hidden;box-shadow:4px 4px 0 var(--navy);transition:transform .18s,box-shadow .18s}
-  .proj:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--navy)}
-  .proj .thumb{border-bottom:1.5px solid var(--navy)}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:36px}
+  .proj{background:var(--card);border:1px solid #D9DEE6;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(19,27,42,.06),0 10px 28px -6px rgba(19,27,42,.12);transition:transform .2s,box-shadow .2s}
+  .proj:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(19,27,42,.06),0 18px 40px -8px rgba(19,27,42,.18)}
+  .proj .thumb{border-bottom:1px solid #D9DEE6}
   .proj.hide{display:none}
   .thumb{aspect-ratio:16/10;background:var(--navy);display:block}
   .thumb svg{width:100%;height:100%;display:block}
   .thumb img{width:100%;height:100%;display:block;object-fit:cover;object-position:left center}
   .thumb{position:relative}
   .thumb .ill{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:600;color:#E6EBF2;background:rgba(19,27,42,.85);border:1px solid #2A3950;border-radius:6px;padding:2px 8px}
-  .status{display:inline-flex;margin-bottom:10px;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;letter-spacing:.01em}
+  .status{display:inline-flex;margin-bottom:10px;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;letter-spacing:.01em}
   .st-prog{background:#FEF3C7;color:#B45309;box-shadow:0 0 0 1px #FCD34D}
   .st-done{background:#D1FAE5;color:#047857;box-shadow:0 0 0 1px #6EE7B7}
-  .proj.prog{border-color:#B45309;box-shadow:4px 4px 0 #F59E0B}
-  .proj.prog:hover{box-shadow:7px 7px 0 #F59E0B}
-  .pbody{padding:20px 22px 22px}
-  .pbody h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
-  .pbody .made{font-size:13px;color:var(--muted);margin:4px 0 10px;font-style:italic}
-  .pbody p{font-size:14.5px;color:var(--body)}
+  .proj.prog{border-color:#F3C77A}
+  
+  .pbody{padding:26px 26px 28px}
+  .pbody h3{font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.25}
+  .pbody .made{font-size:14px;font-weight:600;color:var(--muted);margin:6px 0 14px;letter-spacing:.01em}
+  .pbody p{font-size:16px;color:var(--body)}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-  .tag{font-size:13px;font-weight:600;color:#0369A1;background:var(--ac-bg);border-radius:6px;padding:3px 8px}
+  .tag{font-size:14px;font-weight:600;color:#0369A1;background:var(--ac-bg);border-radius:6px;padding:3px 8px}
   .proj.soon{border-style:dashed;background:#FFFBEB;display:flex;align-items:center;justify-content:center;text-align:center;min-height:240px}
   .proj.soon .pbody p{max-width:300px;margin:6px auto 0}
   .more{text-align:center;margin-top:32px}
   .more a{font-weight:600;font-size:14px;border-bottom:2px solid var(--ac);padding-bottom:2px}
   .proj.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-  .proj.featured .thumb{aspect-ratio:auto;border-bottom:0;border-right:1.5px solid var(--navy);display:flex;align-items:center;background:#131B2A}
+  .proj.featured .thumb{aspect-ratio:auto;border-bottom:0;border-right:1px solid #D9DEE6;display:flex;align-items:center;background:#131B2A}
   .proj.featured .thumb svg{width:100%}
   .flags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
   .flags .status{margin-bottom:0}
-  .feat{font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--navy);color:#fff}
-  .decisions{margin:2px 0 4px;padding-left:18px;display:grid;gap:4px;color:var(--body);font-size:14.5px}
-  @media(max-width:760px){.gallery{grid-template-columns:1fr}.proj.featured{grid-template-columns:1fr}.proj.featured .thumb{aspect-ratio:16/10;border-right:0;border-bottom:1.5px solid var(--navy)}}
+  .feat{font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--navy);color:#fff}
+  .decisions{margin:2px 0 4px;padding-left:18px;display:grid;gap:4px;color:var(--body);font-size:16px}
+  @media(max-width:760px){.gallery{grid-template-columns:1fr}.proj.featured{grid-template-columns:1fr}.proj.featured .thumb{aspect-ratio:16/10;border-right:0;border-bottom:1px solid #D9DEE6}}
 
   /* about */
   .about{padding:96px 0 40px}
@@ -122,7 +123,7 @@
   .plink2{font-size:14px;font-weight:600;color:var(--muted);border-bottom:1px solid #B8C3D1}
   .plink2:hover{color:var(--ac);border-bottom-color:var(--ac)}
   .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-  .fact small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+  .fact small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
   .fact b{font-size:15px}
   @media(max-width:760px){.about-grid{grid-template-columns:1fr;justify-items:center;gap:28px}.avatar{width:160px;height:160px;font-size:60px}.facts{grid-template-columns:1fr}}
 
@@ -132,34 +133,34 @@
   .row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
   .row small{font-size:14px;font-weight:600;color:var(--muted);padding-top:2px}
   .row b{font-weight:600}
-  .row span{color:var(--muted)}
-  .row p{font-size:14.5px;color:var(--body);margin-top:2px}
+  .row span{color:var(--muted);font-weight:500}
+  .row p{font-size:16px;color:var(--body);margin-top:2px}
   @media(max-width:620px){.row{grid-template-columns:1fr;gap:2px}}
   .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+  .chip{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
   @media(max-width:760px){.skills{grid-template-columns:1fr}}
 
   /* work with me */
   .work{padding:96px 0 100px}
   .work-box{background:var(--navy);color:#E6EBF2;border-radius:22px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px}
   .work-box h3{font-size:20px;margin-bottom:8px;color:#fff}
-  .work-box p{color:#A9B4C6;font-size:15px}
+  .work-box p{color:#C9D2DF;font-size:16px}
   .work-box ul{list-style:none;margin-top:16px;display:grid;gap:8px}
-  .work-box li{font-size:14.5px;padding-left:20px;position:relative;color:#D5DCE7}
+  .work-box li{font-size:16px;padding-left:20px;position:relative;color:#D5DCE7}
   .work-box li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--ac-l)}
   .links-list{display:grid;gap:10px;margin-top:4px}
   .links-list a{display:flex;justify-content:space-between;align-items:center;background:var(--navy2);border:1px solid #2A3950;border-radius:12px;padding:14px 16px;font-size:14px}
   .links-list a:hover{border-color:var(--ac-l)}
-  .links-list small{display:block;font-size:13px;font-weight:600;color:#A9B4C6}
+  .links-list small{display:block;font-size:14px;font-weight:600;color:#C9D2DF}
   @media(max-width:760px){.work-box{grid-template-columns:1fr;padding:28px}}
   .paths{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
   .path{background:var(--navy);color:#E6EBF2;border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:10px}
-  .path small{font-size:13px;font-weight:600;color:#A9B4C6}
+  .path small{font-size:14px;font-weight:600;color:#C9D2DF}
   .path h3{font-size:22px;color:#fff;font-weight:800}
-  .path p{color:#A9B4C6;font-size:15px}
+  .path p{color:#C9D2DF;font-size:16px}
   .path ul{list-style:none;display:grid;gap:8px;margin:6px 0 10px}
-  .path li{font-size:14.5px;padding-left:20px;position:relative;color:#D5DCE7}
+  .path li{font-size:16px;padding-left:20px;position:relative;color:#D5DCE7}
   .path li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--ac-l)}
   .wa-btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#25D366;color:var(--navy);font-weight:700;font-size:15px;padding:12px 18px;border-radius:10px;border:1.5px solid var(--navy);box-shadow:4px 4px 0 #0B1220;transition:transform .15s,box-shadow .15s}
   .wa-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0B1220}
@@ -170,14 +171,14 @@
   .steps li{background:var(--card);border:1px solid #B8C3D1;border-radius:12px;padding:16px;counter-increment:s;box-shadow:0 1px 2px rgba(19,27,42,.06),0 6px 16px rgba(19,27,42,.07)}
   .steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:13px;margin-bottom:8px}
   .steps b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
-  .steps span{font-size:14px;color:var(--body)}
+  .steps span{font-size:15px;color:var(--body)}
   .reply{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin:22px auto 0;background:var(--ac-bg);color:var(--ink);font-size:15px;padding:10px 16px;border-radius:10px;border:1px solid #BAE6FD}
   .reply svg{flex:none;width:18px;height:18px;stroke:var(--ac);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .direct{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
   .direct a{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--ink)}
   .direct a:hover{border-color:var(--ac)}
-  .direct small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
-  .pcase{display:grid;gap:6px;margin:4px 0 2px}
+  .direct small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+  .pcase{display:grid;gap:12px;margin:4px 0 2px}
   .pcase p{margin:0}
   .pcase b{color:var(--ink);font-weight:600}
   @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
@@ -190,7 +191,8 @@
     .proj:hover,.wa-btn:hover{transform:none}
   }
 
-  footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--muted)}
+  details.dd summary{font-weight:600;color:var(--ac);font-size:15px;list-style:none}details.dd summary::-webkit-details-marker{display:none}details.dd summary::after{content:' +'}details.dd[open] summary::after{content:' –'}details.dd .decisions{margin-top:8px}
+  footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--muted)}
   footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
   footer .legal{display:flex;flex-direction:column;line-height:1.5}
 
@@ -230,11 +232,11 @@
   <section id="projects">
     <div class="wrap">
       <div class="filter" role="group" aria-label="Filter projects">
-        <button class="on" aria-pressed="true" data-f="all">All Projects</button>
-        <button aria-pressed="false" data-f="web">Web Development</button>
-        <button aria-pressed="false" data-f="data">Data Analytics</button>
-        <button aria-pressed="false" data-f="de">Data Engineering</button>
-        <button aria-pressed="false" data-f="ds">Data Science</button>
+        <button class="on" aria-pressed="true" data-f="all"><span class="lf">All Projects</span><span class="ls">All</span></button>
+        <button aria-pressed="false" data-f="web"><span class="lf">Web Development</span><span class="ls">Web</span></button>
+        <button aria-pressed="false" data-f="data"><span class="lf">Data Analytics</span><span class="ls">Analytics</span></button>
+        <button aria-pressed="false" data-f="de"><span class="lf">Data Engineering</span><span class="ls">Data Eng</span></button>
+        <button aria-pressed="false" data-f="ds"><span class="lf">Data Science</span><span class="ls">Data Science</span></button>
       </div>
 
       <div class="gallery">
@@ -242,9 +244,9 @@
         <article class="proj prog featured" data-c="web data de">
           <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
             <rect width="320" height="200" fill="#131B2A"/>
-            <rect x="16" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="26" y="32" font-size="8" fill="#93A0B4" font-family="Source Sans 3, Arial">Online</text><rect x="26" y="40" width="56" height="8" rx="2" fill="#2DD4BF"/>
-            <rect x="116" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="126" y="32" font-size="8" fill="#93A0B4" font-family="Source Sans 3, Arial">Warning</text><rect x="126" y="40" width="30" height="8" rx="2" fill="#FBBF24"/>
-            <rect x="216" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="226" y="32" font-size="8" fill="#93A0B4" font-family="Source Sans 3, Arial">Offline</text><rect x="226" y="40" width="18" height="8" rx="2" fill="#F87171"/>
+            <rect x="16" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="26" y="32" font-size="8" fill="#93A0B4" font-family="Plus Jakarta Sans, Arial">Online</text><rect x="26" y="40" width="56" height="8" rx="2" fill="#2DD4BF"/>
+            <rect x="116" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="126" y="32" font-size="8" fill="#93A0B4" font-family="Plus Jakarta Sans, Arial">Warning</text><rect x="126" y="40" width="30" height="8" rx="2" fill="#FBBF24"/>
+            <rect x="216" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="226" y="32" font-size="8" fill="#93A0B4" font-family="Plus Jakarta Sans, Arial">Offline</text><rect x="226" y="40" width="18" height="8" rx="2" fill="#F87171"/>
             <rect x="16" y="66" width="288" height="118" rx="6" fill="#1B263A"/>
             <g fill="#38BDF8"><circle cx="60" cy="110" r="4"/><circle cx="92" cy="96" r="4"/><circle cx="130" cy="128" r="4"/><circle cx="172" cy="104" r="4"/><circle cx="206" cy="142" r="4"/><circle cx="236" cy="92" r="4"/><circle cx="270" cy="120" r="4"/><circle cx="110" cy="150" r="4"/></g>
             <circle cx="188" cy="128" r="4" fill="#FBBF24"/><circle cx="76" cy="138" r="4" fill="#F87171"/><circle cx="250" cy="152" r="4" fill="#38BDF8"/>
@@ -253,15 +255,14 @@
           <div class="pbody">
             <div class="flags"><span class="status st-prog">In progress</span><span class="feat">Featured project</span></div>
             <h3>Solar Street Light Monitoring Platform</h3>
-            <div class="made">(Made in Laravel & MySQL, 2026, freelance)</div>
+            <div class="made">Laravel & MySQL · 2026 · Freelance</div>
             <div class="pcase"><p><b>Problem:</b> A hardware vendor needed one place to monitor its solar street lights for a tender, and to spot units that stop reporting. The system has to grow from a small pilot to thousands of GSM/GPS-connected units.</p>
             <p><b>What I built:</b> An IoT monitoring platform. A REST API takes in hourly sensor data (battery, load, solar, GPS), and a colour-coded dashboard shows the status of every unit.</p>
-            <p><b>Key design decisions:</b></p>
-            <ul class="decisions">
+            <details class="dd"><summary>Key design decisions</summary><ul class="decisions">
               <li>Raw sensor readings are stored apart from the status the system works out, so status rules can change without touching the data.</li>
               <li>A unit with no signal for 24 hours is flagged automatically.</li>
               <li>Started as a single-tenant MVP to ship fast. Multi-tenant roles (Superadmin, Tenant Admin, Viewer) are the next step.</li>
-            </ul>
+            </ul></details>
 </div>
             <div class="tags"><span class="tag">Laravel</span><span class="tag">REST API</span><span class="tag">IoT</span><span class="tag">Data model</span><span class="tag">Dashboard</span></div>
           </div>
@@ -273,7 +274,7 @@
           <div class="pbody">
             <span class="status st-done">Completed</span>
             <h3>Personal Gmail to Google Workspace Migration</h3>
-            <div class="made">(Made in Python, Gmail API & Google Workspace, 2026)</div>
+            <div class="made">Python · Gmail API & Google Workspace · 2026</div>
             <div class="pcase"><p><b>Problem:</b> A small business moving about 50 staff from personal Gmail to Google Workspace needed the right migration method before getting a quote.</p>
             <p><b>What I built:</b> A side-by-side test of Google's two migration tools and my own Python script (40,063 emails in 3 h 13 min, re-sync in about 10 seconds), plus a tool that sets every staff member's email signature with preview, backup and undo.</p></div>
             <div class="tags"><span class="tag">Python</span><span class="tag">Gmail API</span><span class="tag">Google Workspace</span><span class="tag">Data migration</span></div>
@@ -285,18 +286,18 @@
         <article class="proj" data-c="data">
           <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
             <rect width="320" height="200" fill="#131B2A"/>
-            <text x="20" y="30" font-size="10" fill="#93A0B4" font-family="Source Sans 3, Arial">SLA met by priority</text>
-            <g font-family="Source Sans 3, Arial" font-size="9" fill="#93A0B4"><text x="20" y="62">P1</text><text x="20" y="92">P2</text><text x="20" y="122">P3</text><text x="20" y="152">P4</text></g>
+            <text x="20" y="30" font-size="10" fill="#93A0B4" font-family="Plus Jakarta Sans, Arial">SLA met by priority</text>
+            <g font-family="Plus Jakarta Sans, Arial" font-size="9" fill="#93A0B4"><text x="20" y="62">P1</text><text x="20" y="92">P2</text><text x="20" y="122">P3</text><text x="20" y="152">P4</text></g>
             <rect x="44" y="52" width="250" height="14" rx="3" fill="#1B263A"/><rect x="44" y="52" width="168" height="14" rx="3" fill="#F87171"/>
             <rect x="44" y="82" width="250" height="14" rx="3" fill="#1B263A"/><rect x="44" y="82" width="200" height="14" rx="3" fill="#FBBF24"/>
             <rect x="44" y="112" width="250" height="14" rx="3" fill="#1B263A"/><rect x="44" y="112" width="228" height="14" rx="3" fill="#38BDF8"/>
             <rect x="44" y="142" width="250" height="14" rx="3" fill="#1B263A"/><rect x="44" y="142" width="240" height="14" rx="3" fill="#2DD4BF"/>
-            <line x1="244" y1="44" x2="244" y2="164" stroke="#E6EBF2" stroke-dasharray="3 3" stroke-width="1"/><text x="236" y="182" font-size="8" fill="#E6EBF2" font-family="Source Sans 3, Arial">target</text>
+            <line x1="244" y1="44" x2="244" y2="164" stroke="#E6EBF2" stroke-dasharray="3 3" stroke-width="1"/><text x="230" y="38" font-size="8" fill="#E6EBF2" font-family="Plus Jakarta Sans, Arial">target</text>
           </svg><span class="ill">Illustration</span></div>
           <div class="pbody">
             <span class="status st-done">Completed</span>
             <h3>IT Incident SLA Analysis</h3>
-            <div class="made">(Made in Python, Jupyter Notebook & Power BI, 2026)</div>
+            <div class="made">Python · Jupyter Notebook & Power BI · 2026</div>
             <div class="pcase"><p><b>Problem:</b> A support team needed to know which ticket priorities and categories miss their SLA targets.</p>
             <p><b>What I built:</b> An analysis of IT support tickets in Python, a Power BI dashboard, and clear recommendations for the team.</p></div>
             <div class="tags"><span class="tag">Python</span><span class="tag">Jupyter</span><span class="tag">Power BI</span><span class="tag">KPI</span></div>
@@ -311,13 +312,13 @@
             <path d="M40 170 C 60 70, 110 40, 300 28" stroke="#38BDF8" stroke-width="3" fill="none"/>
             <path d="M40 170 C 80 110, 150 70, 300 50" stroke="#2DD4BF" stroke-width="2" fill="none" opacity=".8"/>
             <line x1="40" y1="170" x2="300" y2="20" stroke="#66748A" stroke-dasharray="4 4"/>
-            <text x="200" y="150" font-size="10" fill="#93A0B4" font-family="Source Sans 3, Arial">ROC curve</text>
+            <text x="200" y="150" font-size="10" fill="#93A0B4" font-family="Plus Jakarta Sans, Arial">ROC curve</text>
             <g fill="#E6EBF2" opacity=".6"><circle cx="70" cy="60" r="2"/><circle cx="90" cy="80" r="2"/><circle cx="120" cy="50" r="2"/><circle cx="140" cy="75" r="2"/><circle cx="260" cy="120" r="2"/><circle cx="280" cy="140" r="2"/></g>
           </svg><span class="ill">Illustration</span></div>
           <div class="pbody">
             <span class="status st-done">Completed</span>
             <h3>Oral Cancer Prediction with Ensemble Classification</h3>
-            <div class="made">(Made in WEKA, 2019, published in IJRTE)</div>
+            <div class="made">WEKA · 2019 · Published in IJRTE</div>
             <p>As a research assistant, I tested pairwise preprocessing, hybrid feature selection and ensemble classifiers on imbalanced clinical data, and wrote the paper.</p>
             <div class="tags"><span class="tag">Machine learning</span><span class="tag">Imbalanced data</span><span class="tag">Research</span></div>
             <a data-goatcounter-click="paper-oral-cancer" class="plink" href="https://www.ijrte.org/wp-content/uploads/papers/v7i5s4/E11270275S419.pdf" target="_blank" rel="noopener">Read the paper ↗</a>
@@ -328,19 +329,19 @@
         <article class="proj" data-c="web data">
           <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
             <rect width="320" height="200" fill="#131B2A"/>
-            <rect x="16" y="16" width="288" height="24" rx="5" fill="#1B263A"/><text x="26" y="32" font-size="9" fill="#E6EBF2" font-family="Source Sans 3, Arial" font-weight="600">e-Inventory · Stock overview</text>
-            <g font-family="Source Sans 3, Arial" font-size="8.5">
+            <rect x="16" y="16" width="288" height="24" rx="5" fill="#1B263A"/><text x="26" y="32" font-size="9" fill="#E6EBF2" font-family="Plus Jakarta Sans, Arial" font-weight="600">e-Inventory · Stock overview</text>
+            <g font-family="Plus Jakarta Sans, Arial" font-size="8.5">
               <rect x="16" y="50" width="288" height="22" rx="4" fill="#1B263A"/><text x="26" y="64" fill="#93A0B4">Laptop</text><rect x="170" y="57" width="60" height="6" rx="2" fill="#E6EBF2" opacity=".7"/><rect x="240" y="55" width="52" height="12" rx="6" fill="#134E4A"/><text x="252" y="64" fill="#2DD4BF">In stock</text>
               <rect x="16" y="78" width="288" height="22" rx="4" fill="#1B263A"/><text x="26" y="92" fill="#93A0B4">Monitor</text><rect x="170" y="85" width="14" height="6" rx="2" fill="#E6EBF2" opacity=".7"/><rect x="240" y="83" width="52" height="12" rx="6" fill="#4A3410"/><text x="249" y="92" fill="#FBBF24">Low stock</text>
               <rect x="16" y="106" width="288" height="22" rx="4" fill="#1B263A"/><text x="26" y="120" fill="#93A0B4">Projector</text><rect x="170" y="113" width="26" height="6" rx="2" fill="#E6EBF2" opacity=".7"/><rect x="240" y="111" width="52" height="12" rx="6" fill="#134E4A"/><text x="252" y="120" fill="#2DD4BF">In stock</text>
               <rect x="16" y="134" width="288" height="22" rx="4" fill="#1B263A"/><text x="26" y="148" fill="#93A0B4">Toner</text><rect x="170" y="141" width="4" height="6" rx="2" fill="#E6EBF2" opacity=".7"/><rect x="240" y="139" width="52" height="12" rx="6" fill="#4C1D1D"/><text x="253" y="148" fill="#F87171">Reorder</text>
             </g>
-            <rect x="16" y="166" width="140" height="20" rx="5" fill="#38BDF8"/><text x="30" y="179" font-size="8.5" fill="#131B2A" font-family="Source Sans 3, Arial" font-weight="600">Generate stock report</text>
+            <rect x="16" y="166" width="140" height="20" rx="5" fill="#38BDF8"/><text x="30" y="179" font-size="8.5" fill="#131B2A" font-family="Plus Jakarta Sans, Arial" font-weight="600">Generate stock report</text>
           </svg><span class="ill">Illustration</span></div>
           <div class="pbody">
             <span class="status st-done">Completed</span>
             <h3>e-Inventory Management System</h3>
-            <div class="made">(Made in PHP & MySQL, 2019, Advanced Air Traffic Systems)</div>
+            <div class="made">PHP & MySQL · 2019 · Advanced Air Traffic Systems</div>
             <p>Built from scratch to replace manual stock tracking. Real-time dashboards, low-stock alerts and self-service reports removed manual report work.</p>
             <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Reporting</span></div>
           </div>
@@ -351,7 +352,7 @@
           <div class="pbody">
             <span class="status st-prog">In progress</span>
             <h3>Aviation Events Data Pipeline</h3>
-            <div class="made">(Python, SQL & Power BI, 2026)</div>
+            <div class="made">Python · SQL & Power BI · 2026</div>
             <p>A medallion-style (Bronze → Silver → Gold) pipeline that ingests aviation event data from public APIs and files. It keeps only the latest version of each record, moves invalid records to a quarantine table with full traceability, and serves clean tables for Power BI. Designed to be idempotent, retry-safe and monitored.</p>
             <div class="tags"><span class="tag">Data Engineering</span><span class="tag">Lakehouse</span><span class="tag">SQL</span><span class="tag">Data Quality</span></div>
           </div>
