@@ -258,14 +258,18 @@
   .btn-line:hover{border-color:var(--ink)}
   .hero a:focus-visible{outline-color:var(--navy)}
   .proof{border:1px solid #E2E8F0;box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 32px -8px rgba(15,23,42,.14)}
+  .avail{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#047857;background:#ECFDF5;border:1px solid #A7F3D0;padding:6px 13px;border-radius:99px;margin-bottom:20px}
+  .avail .d{width:8px;height:8px;border-radius:50%;background:#10B981}
+  .hero .cta{margin-top:30px}
+  .about-txt p{font-size:17px;line-height:1.7}
   [hidden]{display:none!important}
   #projects{padding-top:88px}
   #projects .filter{margin-left:0;margin-right:0}
-  .photo-slot .avatar{width:100%;max-width:320px;height:auto;aspect-ratio:1;font-size:110px;border-radius:22px}
+  .photo-slot .avatar{width:320px;height:320px;max-width:none;font-size:110px;letter-spacing:-4px;border-radius:22px}
   /* about photo slot */
   .photo{width:100%;max-width:340px;aspect-ratio:1;border-radius:22px;object-fit:cover;display:block;box-shadow:0 1px 2px rgba(19,27,42,.06),0 12px 32px -8px rgba(19,27,42,.18)}
   .about-grid{grid-template-columns:320px 1fr;gap:56px;align-items:center}
-  @media(max-width:760px){#projects{padding-top:64px}.about-grid{grid-template-columns:1fr;justify-items:start}.photo,.photo-slot .avatar{max-width:240px}.photo-slot .avatar{font-size:84px}}
+  @media(max-width:760px){#projects{padding-top:64px}.about-grid{grid-template-columns:1fr;justify-items:start}.photo{max-width:240px}.photo-slot .avatar{width:220px;height:220px;font-size:76px;letter-spacing:-3px}}
 </style>
 </head>
 <body>
@@ -284,13 +288,10 @@
   <section id="home" class="hero">
     <div class="wrap hero-grid">
       <div class="hero-txt">
+        <span class="avail"><span class="d"></span>Open to full-time roles &amp; freelance</span>
         <p class="hi">Hello, I'm Tira</p>
         <h1>I build web systems and turn data into <em>clear dashboards.</em></h1>
         <p class="lead">Software developer moving into data. Three years building Laravel systems and APIs, now working on IoT monitoring, data pipelines and dashboards.</p>
-        <div class="badges">
-          <span class="badge"><span class="d"></span>Open to full-time roles</span>
-          <span class="badge"><span class="d"></span>Available for freelance projects</span>
-        </div>
         <div class="cta">
           <a href="#projects" class="btn btn-ac">See my projects</a>
           <a href="cv/Athirah-Rozlan-CV.pdf" class="btn btn-line" id="cvbtn" target="_blank" rel="noopener" data-goatcounter-click="cv-download" hidden>Download CV</a>
@@ -454,8 +455,9 @@
       <div class="about-grid">
         <div class="photo-slot"><img class="photo" src="img/about-photo.jpg" alt="Nurul Athirah Rozlan" width="340" height="340" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="avatar" aria-hidden="true" hidden>a<span>r</span></div></div>
         <div class="about-txt">
-          <p>I'm a <b>software developer with 3+ years of experience</b> in PHP/Laravel web applications, APIs and operational dashboards. I've worked on a Wi-Fi platform used by businesses around the world, an inventory system built from scratch, and modules of an air traffic analysis system.</p>
-          <p>I'm <b>Google Data Analytics certified</b> and I work with SQL, Python and Power BI. I work across <b>web development and data analytics</b>, and I'm growing into <b>data engineering</b>.</p>
+          <p>I'm a software developer with three years of experience building web systems for an SME, now moving into data analytics and data engineering.</p>
+          <p>After a career break, I came back by building real projects: an IoT monitoring platform for solar street lights, and a Python tool that migrated 40,063 emails.</p>
+          <p>I also published a research paper on oral cancer prediction with machine learning (IJRTE).</p>
           <div class="facts">
             <div class="fact"><small>Education</small><b>BSc Computer Science, UniSZA</b></div>
             <div class="fact"><small>Languages</small><b>English · Bahasa Malaysia</b></div>
