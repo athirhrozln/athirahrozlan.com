@@ -37,12 +37,20 @@ The WhatsApp button keeps the WhatsApp green `#25D366` so people recognise it at
 
 | Use | Typeface | Reason |
 |---|---|---|
-| Headings, body and labels | Plus Jakarta Sans 400–800 | One clean, rounded font for the whole site (changed 4 Dec 2026). Headings at 800 with tight spacing give the contrast; body stays at 400. |
+| Headings, body and labels | Inter 450–800 | One font for the whole site, including the case study (changed 5 Dec 2026). Body text at weight 450 in `#334155` so it never looks thin; headings at 800 with tight spacing. |
 | Monospace | None | Removed. Monospace labels were decoration ("terminal look"), not code. |
 
 - Labels are in sentence case with normal letter spacing. No wide-tracked UPPERCASE labels.
 - **Sizes (4 Dec 2026):** body text 16px; small labels, tags, chips and footer at least 14px. No italic meta lines: the "made in" line is plain text, for example `Laravel & MySQL · 2026 · Freelance`.
 - **Reason:** few text sizes and a clear jump between heading and body read cleaner than many small grey labels.
+
+## Layout (5 Dec 2026, design A)
+
+- **Header and hero are white.** The hero is left aligned: "Hello, I'm Tira" in accent blue, then a large headline, a short intro, two status badges and two buttons.
+- **Proof card** on the right of the hero (below the buttons on phones): name, role, location, then three facts: 3+ yrs, 40,063 emails, 1 paper.
+- **Section titles** are left aligned in title case, with a dot + line underneath.
+- **About Me photo:** upload `img/about-photo.jpg` (square, at least 700×700). Until it exists, the navy "ar" tile shows instead.
+- **Download CV button:** upload `cv/Athirah-Rozlan-CV.pdf`. The button appears by itself and replaces "Work with me" in the hero.
 
 ## Shape and depth
 

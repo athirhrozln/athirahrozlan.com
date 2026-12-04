@@ -14,22 +14,22 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131B2A'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='26' fill='%23E6EBF2'%3Ea%3Ctspan fill='%2338BDF8'%3Er%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#131B2A; --navy2:#1B263A; --ink:#1B2433; --body:#4A5568; --muted:#5F6B7E;
+    --navy:#131B2A; --navy2:#1B263A; --ink:#1B2433; --body:#334155; --muted:#5F6B7E;
     --bg:#FAFAF8; --card:#FFFFFF; --line:#E6E8EC; --ac:#0369A1; --ac-l:#38BDF8; --ac-bg:#E0F2FE;
     --max:1040px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:16px;background:var(--bg);color:var(--ink);line-height:1.65}
+  body{font-family:'Inter',Arial,sans-serif;font-size:16px;background:var(--bg);color:var(--ink);line-height:1.65;font-weight:450}
   a{color:inherit;text-decoration:none}
   a[href],button,summary,label[for]{cursor:pointer}
   button:disabled{cursor:not-allowed}
   a:focus-visible,button:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:6px}
   header a:focus-visible,header button:focus-visible,.work-box a:focus-visible{outline-color:#E6EBF2}
-  h1,h2,h3,.sec-title,.mark,.avatar{font-family:'Plus Jakarta Sans',Arial,sans-serif;letter-spacing:-.02em}
+  h1,h2,h3,.sec-title,.mark,.avatar{font-family:'Inter',Arial,sans-serif;letter-spacing:-.02em}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
   section{scroll-margin-top:72px}
 
@@ -39,7 +39,7 @@
   .mark{display:flex;align-items:center;gap:10px;color:#E6EBF2;font-weight:600;font-size:16px}
   .mark .logo{width:34px;height:34px;border-radius:9px;border:2px solid #E6EBF2;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;letter-spacing:-.5px}
   .mark .logo span{color:var(--ac-l)}
-  .links{display:flex;gap:26px;font-size:14px;color:#A9B4C6}
+  .links{display:flex;gap:26px;font-size:15px;font-weight:600;color:#C9D2DF}
   .links a:hover,.links a.on{color:#fff}
   .burger{display:none;background:none;border:0;color:#E6EBF2;cursor:pointer}
   @media(max-width:720px){
@@ -49,17 +49,17 @@
   }
 
   /* hero */
-  .hero{text-align:center;padding:80px 0 48px}
-  .hero h1{font-size:clamp(36px,6vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  
+  
   .divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px auto 22px}
   .divider i{width:44px;height:2px;background:var(--ac)}
   .divider b{width:9px;height:9px;border-radius:50%;background:var(--ac)}
-  .hero .role{font-size:18px;font-weight:600;color:var(--ac);margin-top:10px}
-  .hero p{max-width:620px;margin:16px auto 0;color:var(--body);font-size:17px}
-  .badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+  
+  
+  .badges{display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:26px}
   .badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
   .badge .d{width:8px;height:8px;border-radius:50%;background:#10B981}
-  .cta{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .cta{display:flex;justify-content:flex-start;gap:12px;margin-top:28px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card);transition:.15s}
   .btn:hover{border-color:var(--ink)}
   .btn-dark{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -125,7 +125,7 @@
   .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
   .fact small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
   .fact b{font-size:15px}
-  @media(max-width:760px){.about-grid{grid-template-columns:1fr;justify-items:center;gap:28px}.avatar{width:160px;height:160px;font-size:60px}.facts{grid-template-columns:1fr}}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:28px}.avatar{width:160px;height:160px;font-size:60px}.facts{grid-template-columns:1fr}}
 
   /* experience */
   .exp{margin-top:56px}
@@ -196,6 +196,76 @@
   footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
   footer .legal{display:flex;flex-direction:column;line-height:1.5}
 
+
+  /* hero (navy band, 5 Dec 2026) */
+  .hero{background:var(--navy);color:#fff;padding:72px 0 88px}
+  .hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
+  .hero .hi{font-size:18px;font-weight:700;color:#7DD3FC;margin-bottom:14px}
+  .hero h1{font-size:clamp(36px,5.2vw,54px);font-weight:800;letter-spacing:-.035em;line-height:1.06;color:#fff}
+  .hero h1 em{font-style:normal;color:var(--ac-l)}
+  .hero .lead{font-size:19px;line-height:1.6;color:#E2E8F0;max-width:600px;margin-top:20px}
+  .hero .badge{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;font-weight:600}
+  .hero .badge .d{background:#34D399}
+  .btn-ac{background:var(--ac-l);color:#0B1220;border-color:var(--ac-l);font-weight:700}
+  .btn-ac:hover{background:#7DD3FC;border-color:#7DD3FC}
+  .btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .btn-line:hover{border-color:#fff}
+  .hero .btn{font-size:16px;padding:14px 22px;border-radius:12px}
+  .hero a:focus-visible{outline-color:#E6EBF2}
+  .proof{background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:0 24px 48px -16px rgba(0,0,0,.45)}
+  .proof .me{display:flex;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .logo-big{flex:none;width:50px;height:50px;border-radius:14px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+  .logo-big span{color:var(--ac-l)}
+  .proof .me b{display:block;font-size:17px}
+  .proof .me small{display:block;font-size:14px;line-height:1.45;color:#475569}
+  .proof .me .loc{color:var(--muted)}
+  .stat{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid #F1F5F9}
+  .stat:last-child{border:0;padding-bottom:0}
+  .stat b{font-size:27px;line-height:1;letter-spacing:-.02em;color:var(--ac);font-weight:800}
+  .stat span{font-size:15px;line-height:1.45;color:var(--body)}
+  @media(max-width:860px){.hero{padding:36px 0 56px}.hero-grid{grid-template-columns:1fr;gap:36px}.hero .lead{font-size:17px}
+    .hero .btn{flex:1;justify-content:center;padding:14px 12px}.proof{padding:22px}.stat{grid-template-columns:100px 1fr}.stat b{font-size:23px}
+    .proof .me small:first-of-type{white-space:nowrap;font-size:13px}}
+  /* section titles: left aligned, dot + line (5 Dec 2026) */
+  .sec-title{text-align:left;text-transform:none}
+  .divider{justify-content:flex-start;gap:0;margin:14px 0 28px}
+  .divider i{display:none}
+  .divider b{width:11px;height:11px}
+  .divider::after{content:"";width:110px;height:2px;background:var(--ac);margin-left:-2px}
+  .sec-lead{font-size:18px;color:var(--body);margin:-12px 0 28px}
+  .filter{justify-content:flex-start}
+
+  /* design A (5 Dec 2026): white header and hero, Inter */
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  .mark{color:var(--ink);font-weight:700}
+  .mark .logo{border-color:var(--ink)}
+  .mark .logo span{color:var(--ac)}
+  .links{color:#334155}
+  .links a:hover,.links a.on{color:var(--ink)}
+  .burger{color:var(--ink)}
+  header a:focus-visible,header button:focus-visible{outline-color:var(--navy)}
+  @media(max-width:760px){.links{background:#fff;border-bottom:1px solid var(--line)}.links a{border-top:1px solid var(--line)}}
+  .hero{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+  .hero .hi{color:var(--ac)}
+  .hero h1{color:var(--ink)}
+  .hero h1 em{color:var(--ac)}
+  .hero .lead{color:#334155;font-weight:450}
+  .hero .badge{background:#fff;border-color:#E2E8F0;color:var(--ink)}
+  .hero .badge .d{background:#10B981}
+  .btn-ac{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn-ac:hover{background:#0B1220;border-color:#0B1220}
+  .btn-line{color:var(--ink);border:1px solid #CBD5E1}
+  .btn-line:hover{border-color:var(--ink)}
+  .hero a:focus-visible{outline-color:var(--navy)}
+  .proof{border:1px solid #E2E8F0;box-shadow:0 1px 2px rgba(15,23,42,.05),0 12px 32px -8px rgba(15,23,42,.14)}
+  [hidden]{display:none!important}
+  #projects{padding-top:88px}
+  #projects .filter{margin-left:0;margin-right:0}
+  .photo-slot .avatar{width:100%;max-width:320px;height:auto;aspect-ratio:1;font-size:110px;border-radius:22px}
+  /* about photo slot */
+  .photo{width:100%;max-width:340px;aspect-ratio:1;border-radius:22px;object-fit:cover;display:block;box-shadow:0 1px 2px rgba(19,27,42,.06),0 12px 32px -8px rgba(19,27,42,.18)}
+  .about-grid{grid-template-columns:320px 1fr;gap:56px;align-items:center}
+  @media(max-width:760px){#projects{padding-top:64px}.about-grid{grid-template-columns:1fr;justify-items:start}.photo,.photo-slot .avatar{max-width:240px}.photo-slot .avatar{font-size:84px}}
 </style>
 </head>
 <body>
@@ -212,25 +282,38 @@
 
 <main>
   <section id="home" class="hero">
-    <div class="wrap">
-      <h1>Nurul Athirah Rozlan</h1>
-      <div class="role">Software Developer · Data &amp; Analytics</div>
-      <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
-      <p>Hello, I'm Tira! I build web systems and APIs, including IoT monitoring, and turn data into clear dashboards. Below are projects from my work, my research and my free time.</p>
-      <div class="badges">
-        <span class="badge"><span class="d"></span>Open to full-time roles</span>
-        <span class="badge"><span class="d"></span>Available for freelance projects</span>
-        <span class="badge">Based in Selangor, Malaysia</span>
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <p class="hi">Hello, I'm Tira</p>
+        <h1>I build web systems and turn data into <em>clear dashboards.</em></h1>
+        <p class="lead">Software developer moving into data. Three years building Laravel systems and APIs, now working on IoT monitoring, data pipelines and dashboards.</p>
+        <div class="badges">
+          <span class="badge"><span class="d"></span>Open to full-time roles</span>
+          <span class="badge"><span class="d"></span>Available for freelance projects</span>
+        </div>
+        <div class="cta">
+          <a href="#projects" class="btn btn-ac">See my projects</a>
+          <a href="cv/Athirah-Rozlan-CV.pdf" class="btn btn-line" id="cvbtn" target="_blank" rel="noopener" data-goatcounter-click="cv-download" hidden>Download CV</a>
+          <a href="#contact" class="btn btn-line" id="workbtn">Work with me</a>
+        </div>
       </div>
-      <div class="cta">
-        <a href="#projects" class="btn btn-dark">See my projects</a>
-        <a href="#contact" class="btn">Work with me</a>
+      <div class="proof">
+        <div class="me">
+          <span class="logo-big" aria-hidden="true">a<span>r</span></span>
+          <div><b>Nurul Athirah Rozlan</b><small>Software Developer · Data &amp; Analytics</small><small class="loc">Selangor, Malaysia</small></div>
+        </div>
+        <div class="stat"><b>3+ yrs</b><span>Software developer before my career break</span></div>
+        <div class="stat"><b>40,063</b><span>Emails migrated by my own Python script</span></div>
+        <div class="stat"><b>1 paper</b><span>Published research on oral cancer prediction (IJRTE)</span></div>
       </div>
     </div>
   </section>
 
   <section id="projects">
     <div class="wrap">
+      <h2 class="sec-title">Projects</h2>
+      <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
+      <p class="sec-lead">Real work from freelance, research and my own time.</p>
       <div class="filter" role="group" aria-label="Filter projects">
         <button class="on" aria-pressed="true" data-f="all"><span class="lf">All Projects</span><span class="ls">All</span></button>
         <button aria-pressed="false" data-f="web"><span class="lf">Web Development</span><span class="ls">Web</span></button>
@@ -244,9 +327,9 @@
         <article class="proj prog featured" data-c="web data de">
           <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
             <rect width="320" height="200" fill="#131B2A"/>
-            <rect x="16" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="26" y="32" font-size="8" fill="#93A0B4" font-family="Plus Jakarta Sans, Arial">Online</text><rect x="26" y="40" width="56" height="8" rx="2" fill="#2DD4BF"/>
-            <rect x="116" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="126" y="32" font-size="8" fill="#93A0B4" font-family="Plus Jakarta Sans, Arial">Warning</text><rect x="126" y="40" width="30" height="8" rx="2" fill="#FBBF24"/>
-            <rect x="216" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="226" y="32" font-size="8" fill="#93A0B4" font-family="Plus Jakarta Sans, Arial">Offline</text><rect x="226" y="40" width="18" height="8" rx="2" fill="#F87171"/>
+            <rect x="16" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="26" y="32" font-size="8" fill="#93A0B4" font-family="Inter, Arial">Online</text><rect x="26" y="40" width="56" height="8" rx="2" fill="#2DD4BF"/>
+            <rect x="116" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="126" y="32" font-size="8" fill="#93A0B4" font-family="Inter, Arial">Warning</text><rect x="126" y="40" width="30" height="8" rx="2" fill="#FBBF24"/>
+            <rect x="216" y="16" width="88" height="40" rx="6" fill="#1B263A"/><text x="226" y="32" font-size="8" fill="#93A0B4" font-family="Inter, Arial">Offline</text><rect x="226" y="40" width="18" height="8" rx="2" fill="#F87171"/>
             <rect x="16" y="66" width="288" height="118" rx="6" fill="#1B263A"/>
             <g fill="#38BDF8"><circle cx="60" cy="110" r="4"/><circle cx="92" cy="96" r="4"/><circle cx="130" cy="128" r="4"/><circle cx="172" cy="104" r="4"/><circle cx="206" cy="142" r="4"/><circle cx="236" cy="92" r="4"/><circle cx="270" cy="120" r="4"/><circle cx="110" cy="150" r="4"/></g>
             <circle cx="188" cy="128" r="4" fill="#FBBF24"/><circle cx="76" cy="138" r="4" fill="#F87171"/><circle cx="250" cy="152" r="4" fill="#38BDF8"/>
@@ -286,13 +369,13 @@
         <article class="proj" data-c="data">
           <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
             <rect width="320" height="200" fill="#131B2A"/>
-            <text x="20" y="30" font-size="10" fill="#93A0B4" font-family="Plus Jakarta Sans, Arial">SLA met by priority</text>
-            <g font-family="Plus Jakarta Sans, Arial" font-size="9" fill="#93A0B4"><text x="20" y="62">P1</text><text x="20" y="92">P2</text><text x="20" y="122">P3</text><text x="20" y="152">P4</text></g>
+            <text x="20" y="30" font-size="10" fill="#93A0B4" font-family="Inter, Arial">SLA met by priority</text>
+            <g font-family="Inter, Arial" font-size="9" fill="#93A0B4"><text x="20" y="62">P1</text><text x="20" y="92">P2</text><text x="20" y="122">P3</text><text x="20" y="152">P4</text></g>
             <rect x="44" y="52" width="250" height="14" rx="3" fill="#1B263A"/><rect x="44" y="52" width="168" height="14" rx="3" fill="#F87171"/>
             <rect x="44" y="82" width="250" height="14" rx="3" fill="#1B263A"/><rect x="44" y="82" width="200" height="14" rx="3" fill="#FBBF24"/>
             <rect x="44" y="112" width="250" height="14" rx="3" fill="#1B263A"/><rect x="44" y="112" width="228" height="14" rx="3" fill="#38BDF8"/>
             <rect x="44" y="142" width="250" height="14" rx="3" fill="#1B263A"/><rect x="44" y="142" width="240" height="14" rx="3" fill="#2DD4BF"/>
-            <line x1="244" y1="44" x2="244" y2="164" stroke="#E6EBF2" stroke-dasharray="3 3" stroke-width="1"/><text x="230" y="38" font-size="8" fill="#E6EBF2" font-family="Plus Jakarta Sans, Arial">target</text>
+            <line x1="244" y1="44" x2="244" y2="164" stroke="#E6EBF2" stroke-dasharray="3 3" stroke-width="1"/><text x="230" y="38" font-size="8" fill="#E6EBF2" font-family="Inter, Arial">target</text>
           </svg><span class="ill">Illustration</span></div>
           <div class="pbody">
             <span class="status st-done">Completed</span>
@@ -312,7 +395,7 @@
             <path d="M40 170 C 60 70, 110 40, 300 28" stroke="#38BDF8" stroke-width="3" fill="none"/>
             <path d="M40 170 C 80 110, 150 70, 300 50" stroke="#2DD4BF" stroke-width="2" fill="none" opacity=".8"/>
             <line x1="40" y1="170" x2="300" y2="20" stroke="#66748A" stroke-dasharray="4 4"/>
-            <text x="200" y="150" font-size="10" fill="#93A0B4" font-family="Plus Jakarta Sans, Arial">ROC curve</text>
+            <text x="200" y="150" font-size="10" fill="#93A0B4" font-family="Inter, Arial">ROC curve</text>
             <g fill="#E6EBF2" opacity=".6"><circle cx="70" cy="60" r="2"/><circle cx="90" cy="80" r="2"/><circle cx="120" cy="50" r="2"/><circle cx="140" cy="75" r="2"/><circle cx="260" cy="120" r="2"/><circle cx="280" cy="140" r="2"/></g>
           </svg><span class="ill">Illustration</span></div>
           <div class="pbody">
@@ -329,14 +412,14 @@
         <article class="proj" data-c="web data">
           <div class="thumb"><svg viewBox="0 0 320 200" aria-hidden="true">
             <rect width="320" height="200" fill="#131B2A"/>
-            <rect x="16" y="16" width="288" height="24" rx="5" fill="#1B263A"/><text x="26" y="32" font-size="9" fill="#E6EBF2" font-family="Plus Jakarta Sans, Arial" font-weight="600">e-Inventory · Stock overview</text>
-            <g font-family="Plus Jakarta Sans, Arial" font-size="8.5">
+            <rect x="16" y="16" width="288" height="24" rx="5" fill="#1B263A"/><text x="26" y="32" font-size="9" fill="#E6EBF2" font-family="Inter, Arial" font-weight="600">e-Inventory · Stock overview</text>
+            <g font-family="Inter, Arial" font-size="8.5">
               <rect x="16" y="50" width="288" height="22" rx="4" fill="#1B263A"/><text x="26" y="64" fill="#93A0B4">Laptop</text><rect x="170" y="57" width="60" height="6" rx="2" fill="#E6EBF2" opacity=".7"/><rect x="240" y="55" width="52" height="12" rx="6" fill="#134E4A"/><text x="252" y="64" fill="#2DD4BF">In stock</text>
               <rect x="16" y="78" width="288" height="22" rx="4" fill="#1B263A"/><text x="26" y="92" fill="#93A0B4">Monitor</text><rect x="170" y="85" width="14" height="6" rx="2" fill="#E6EBF2" opacity=".7"/><rect x="240" y="83" width="52" height="12" rx="6" fill="#4A3410"/><text x="249" y="92" fill="#FBBF24">Low stock</text>
               <rect x="16" y="106" width="288" height="22" rx="4" fill="#1B263A"/><text x="26" y="120" fill="#93A0B4">Projector</text><rect x="170" y="113" width="26" height="6" rx="2" fill="#E6EBF2" opacity=".7"/><rect x="240" y="111" width="52" height="12" rx="6" fill="#134E4A"/><text x="252" y="120" fill="#2DD4BF">In stock</text>
               <rect x="16" y="134" width="288" height="22" rx="4" fill="#1B263A"/><text x="26" y="148" fill="#93A0B4">Toner</text><rect x="170" y="141" width="4" height="6" rx="2" fill="#E6EBF2" opacity=".7"/><rect x="240" y="139" width="52" height="12" rx="6" fill="#4C1D1D"/><text x="253" y="148" fill="#F87171">Reorder</text>
             </g>
-            <rect x="16" y="166" width="140" height="20" rx="5" fill="#38BDF8"/><text x="30" y="179" font-size="8.5" fill="#131B2A" font-family="Plus Jakarta Sans, Arial" font-weight="600">Generate stock report</text>
+            <rect x="16" y="166" width="140" height="20" rx="5" fill="#38BDF8"/><text x="30" y="179" font-size="8.5" fill="#131B2A" font-family="Inter, Arial" font-weight="600">Generate stock report</text>
           </svg><span class="ill">Illustration</span></div>
           <div class="pbody">
             <span class="status st-done">Completed</span>
@@ -366,10 +449,10 @@
 
   <section id="about" class="about">
     <div class="wrap">
-      <h2 class="sec-title">about me</h2>
+      <h2 class="sec-title">About Me</h2>
       <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
       <div class="about-grid">
-        <div class="avatar" aria-hidden="true">a<span>r</span></div>
+        <div class="photo-slot"><img class="photo" src="img/about-photo.jpg" alt="Nurul Athirah Rozlan" width="340" height="340" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="avatar" aria-hidden="true" hidden>a<span>r</span></div></div>
         <div class="about-txt">
           <p>I'm a <b>software developer with 3+ years of experience</b> in PHP/Laravel web applications, APIs and operational dashboards. I've worked on a Wi-Fi platform used by businesses around the world, an inventory system built from scratch, and modules of an air traffic analysis system.</p>
           <p>I'm <b>Google Data Analytics certified</b> and I work with SQL, Python and Power BI. I work across <b>web development and data analytics</b>, and I'm growing into <b>data engineering</b>.</p>
@@ -401,7 +484,7 @@
 
   <section id="contact" class="work">
     <div class="wrap">
-      <h2 class="sec-title">work with me</h2>
+      <h2 class="sec-title">Work With Me</h2>
       <div class="divider" aria-hidden="true"><i></i><b></b><i></i></div>
       <div class="paths">
         <div class="path">
@@ -456,6 +539,8 @@
 </footer>
 
 <script>
+fetch('cv/Athirah-Rozlan-CV.pdf',{method:'HEAD'}).then(function(r){if(r.ok){document.getElementById('cvbtn').hidden=false;document.getElementById('workbtn').hidden=true}}).catch(function(){});
+
 (function(){
   // filter
   var btns=document.querySelectorAll('.filter button'),cards=document.querySelectorAll('.proj');
