@@ -92,3 +92,4 @@ The whole site, including the case study, now uses one dark theme. There is no l
 - **Headline:** "I've built the systems. Now I'm learning what their data can tell us." Modest on purpose, in my own voice.
 - **Still to do:** real About Me photo (`img/about-photo.jpg`) and real project screenshots in place of the "Illustration" thumbnails.
 - **Background pattern (home page):** faint circuit traces in the top right (right-angle lines with small square nodes, a few in amber), fading out towards the bottom. Chosen because it hints at systems and IoT; a plain grid was avoided because it looks like LEJIEND, and scattered dots looked like stars.
+- **Proof card highlight (6 Dec 2026):** the three numbers use a bright cyan-to-blue gradient (`#7DF3FF` to `#3BA4FF`) at 33px, with a matching thin border on the card. Cyan is the brightest colour on the dark navy and sits opposite the amber, so the numbers are the second thing a recruiter sees after the headline.
