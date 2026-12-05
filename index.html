@@ -430,13 +430,13 @@
           <div class="pbody">
             <div class="flags"><span class="status st-prog">In progress</span><span class="feat">Featured project</span></div>
             <h3>Solar Street Light Monitoring Platform</h3>
-            <div class="made">Laravel & MySQL · 2026 · Freelance</div>
+            <div class="made">Laravel & MySQL · 2026 · Part-time</div>
             <div class="pcase"><p><b>Problem:</b> A hardware vendor needed one place to monitor its solar street lights for a tender, and to spot units that stop reporting. The system has to grow from a small pilot to thousands of GSM/GPS-connected units.</p>
-            <p><b>What I built:</b> An IoT monitoring platform. A REST API takes in hourly sensor data (battery, load, solar, GPS), and a colour-coded dashboard shows the status of every unit.</p>
+            <p><b>What I built:</b> An IoT monitoring platform. Devices send sensor data (battery, load, solar, GPS) every 5–15 minutes, a REST API checks and cleans it, the system processes it hourly, and a colour-coded dashboard shows the status of every unit. It now runs on live data from 5 test devices, with simulated data for larger-scale testing.</p>
             <details class="dd"><summary>Key design decisions</summary><ul class="decisions">
               <li>Raw sensor readings are stored apart from the status the system works out, so status rules can change without touching the data.</li>
-              <li>A unit with no signal for 24 hours is flagged automatically.</li>
-              <li>Started as a single-tenant MVP to ship fast. Multi-tenant roles (Superadmin, Tenant Admin, Viewer) are the next step.</li>
+              <li>A unit with no data for 1 hour is marked Inactive, and after 24 hours it is flagged Non-functional automatically.</li>
+              <li>Started as a single-tenant MVP to ship fast, then moved to multi-tenant: Superadmin, Company Admin and Viewer roles, with each company's data kept separate.</li>
             </ul></details>
 </div>
             <div class="tags"><span class="tag">Laravel</span><span class="tag">REST API</span><span class="tag">IoT</span><span class="tag">Data model</span><span class="tag">Dashboard</span></div>
@@ -511,14 +511,14 @@
               <rect x="16" y="106" width="288" height="22" rx="4" fill="#1B263A"/><text x="26" y="120" fill="#93A0B4">Projector</text><rect x="170" y="113" width="26" height="6" rx="2" fill="#E6EBF2" opacity=".7"/><rect x="240" y="111" width="52" height="12" rx="6" fill="#134E4A"/><text x="252" y="120" fill="#2DD4BF">In stock</text>
               <rect x="16" y="134" width="288" height="22" rx="4" fill="#1B263A"/><text x="26" y="148" fill="#93A0B4">Toner</text><rect x="170" y="141" width="4" height="6" rx="2" fill="#E6EBF2" opacity=".7"/><rect x="240" y="139" width="52" height="12" rx="6" fill="#4C1D1D"/><text x="253" y="148" fill="#F87171">Reorder</text>
             </g>
-            <rect x="16" y="166" width="140" height="20" rx="5" fill="#38BDF8"/><text x="30" y="179" font-size="8.5" fill="#131B2A" font-family="Inter, Arial" font-weight="600">Generate stock report</text>
+            <rect x="16" y="166" width="140" height="20" rx="5" fill="#38BDF8"/><text x="30" y="179" font-size="8.5" fill="#131B2A" font-family="Inter, Arial" font-weight="600">View low-stock list</text>
           </svg><span class="ill">Illustration</span></div>
           <div class="pbody">
             <span class="status st-done">Completed</span>
             <h3>e-Inventory Management System</h3>
-            <div class="made">PHP & MySQL · 2019 · Advanced Air Traffic Systems</div>
-            <p>Built from scratch to replace manual stock tracking. Real-time dashboards, low-stock alerts and self-service reports removed manual report work.</p>
-            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Reporting</span></div>
+            <div class="made">ASP.NET, C# & SQL Server · 2019 · Advanced Air Traffic Systems</div>
+            <p>A module in the company's internal portal to replace the admin's Excel-based stock tracking: stock-in and stock-out records, automatic balance updates, a low-stock list and dashboard charts. Completed user acceptance testing with staff.</p>
+            <div class="tags"><span class="tag">ASP.NET</span><span class="tag">C#</span><span class="tag">SQL Server</span></div>
           </div>
         </article>
 
@@ -560,17 +560,17 @@
 
       <div class="exp">
         <h3>Experience</h3>
-        <div class="row"><small>Jul 2026 – now</small><div><b>Freelance Laravel Developer</b> <span>· Self-employed</span><p>Web systems and dashboards for clients, including an IoT monitoring platform for solar street lights.</p></div></div>
+        <div class="row"><small>Jul 2026 – now</small><div><b>Laravel Developer (Part-time)</b> <span>· Solar street light hardware company</span><p>Sole developer of a multi-tenant IoT monitoring platform for solar street lights: REST API, data cleaning, status rules and dashboard.</p></div></div>
         <div class="row"><small>2022 – 2026</small><div><b>Career break</b> <span>· Family</span><p>Self-study: Google Data Analytics certificate.</p></div></div>
-        <div class="row"><small>2020 – 2022</small><div><b>PHP Developer</b> <span>· Synchroweb Technology</span><p>Maintained and improved Kiwire, a Wi-Fi captive-portal platform. Integrated third-party APIs and a payment gateway, and built async analytics services with PHP Swoole.</p></div></div>
-        <div class="row"><small>2019 – 2020</small><div><b>Software Developer</b> <span>· Advanced Air Traffic Systems</span><p>Built an e-Inventory system, and helped migrate and redesign modules of an air traffic analysis system, including a real-time flight-tracking map.</p></div></div>
+        <div class="row"><small>2020 – 2022</small><div><b>PHP Developer</b> <span>· Synchroweb Technology</span><p>Maintained and improved Kiwire, a multi-tenant Wi-Fi captive-portal platform, in a 3-person team. Fixed issues escalated by technical support, and worked on third-party API and payment gateway integration.</p></div></div>
+        <div class="row"><small>2019 – 2020</small><div><b>Software Developer (PROTÉGÉ)</b> <span>· Advanced Air Traffic Systems</span><p>Built an e-Inventory module in the internal portal, and converted selected pages of an air traffic analysis system from PHP to ASP.NET as a junior team member.</p></div></div>
         <div class="row"><small>2017 – 2018</small><div><b>Software Developer Intern</b> <span>· Indeepreneur IT & Resources</span><p>Built new modules for an entrepreneur platform and a project management system.</p></div></div>
       </div>
 
       <div class="skills">
-        <div><h3>Web</h3><div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">REST API</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Redis</span><span class="chip">Linux · Nginx</span></div></div>
+        <div><h3>Web</h3><div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">REST API</span><span class="chip">JavaScript</span><span class="chip">React</span></div></div>
         <div><h3>Data</h3><div class="chips"><span class="chip">SQL</span><span class="chip">Excel · Pivot</span><span class="chip">Power BI</span><span class="chip">Python (basic)</span><span class="chip">Data cleaning</span></div></div>
-        <div><h3>Other</h3><div class="chips"><span class="chip">C# · ASP.NET</span><span class="chip">WEKA</span><span class="chip">Google Workspace</span><span class="chip">Git</span></div></div>
+        <div><h3>Other</h3><div class="chips"><span class="chip">WEKA</span><span class="chip">Google Workspace</span><span class="chip">Git</span></div></div>
       </div>
     </div>
   </section>
