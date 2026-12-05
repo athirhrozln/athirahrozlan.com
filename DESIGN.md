@@ -93,3 +93,5 @@ The whole site, including the case study, now uses one dark theme. There is no l
 - **Still to do:** real About Me photo (`img/about-photo.jpg`) and real project screenshots in place of the "Illustration" thumbnails.
 - **Background pattern (home page):** faint circuit traces in the top right (right-angle lines with small square nodes, a few in amber), fading out towards the bottom. Chosen because it hints at systems and IoT; a plain grid was avoided because it looks like LEJIEND, and scattered dots looked like stars.
 - **Proof card highlight (6 Dec 2026):** the three numbers use a bright cyan-to-blue gradient (`#7DF3FF` to `#3BA4FF`) at 33px, with a matching thin border on the card. Cyan is the brightest colour on the dark navy and sits opposite the amber, so the numbers are the second thing a recruiter sees after the headline.
+- **Desktop sizing (6 Dec 2026):** on screens 1100px and wider the page is 1240px wide and type is larger (headline up to 68px, intro 21px, proof numbers 38px). Phones keep their own sizes.
+- **Hero buttons:** lift 3px with a soft shadow on hover (turned off for people who prefer reduced motion).
