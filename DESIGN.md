@@ -86,7 +86,7 @@ The WhatsApp button keeps the WhatsApp green `#25D366` so people recognise it at
 
 The whole site, including the case study, now uses one dark theme. There is no light mode and no theme switch, so the page never jumps between white and dark.
 
-- **Colours:** page `#030D18`; cards `#0E1C2E` to `#0A1726` with a thin amber border (`rgba(240,164,65,.38)`); headings `#F1F3F6`; body text `#AEB8C6`; muted `#8592A5`; accent amber `#F0A441`.
+- **Colours:** page `#030D18`; cards `#0E1C2E` to `#0A1726` with a thin amber border (`rgba(226,165,82,.38)`); headings `#F1F3F6`; body text `#AEB8C6`; muted `#8592A5`; accent soft amber `#E2A552` (toned down from `#F0A441` on 5 Dec so large headings don't shout); page background is a gentle gradient: navy `#081A2E` at the top to `#030D18`, with a soft blue glow top right.
 - **Inspiration:** the comfort of LEJIEND's dark pages (one surface, soft off-white text, cards lifted by a thin warm border). The accent is amber, not their gold, and none of their decorations (light arcs, moving text) are used.
 - **Buttons:** flat amber, no gradient. No small uppercase labels above section titles.
 - **Headline:** "I've built the systems. Now I'm learning what their data can tell us." Modest on purpose, in my own voice.
