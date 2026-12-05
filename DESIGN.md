@@ -81,3 +81,13 @@ The WhatsApp button keeps the WhatsApp green `#25D366` so people recognise it at
 - No em dashes. Commas, full stops or brackets instead.
 - No buzzwords ("seamless", "cutting-edge", "passionate").
 - Facts with evidence: the published paper, certificates, real project names. No invented statistics.
+
+## Dark amber theme (5 Dec 2026)
+
+The whole site, including the case study, now uses one dark theme. There is no light mode and no theme switch, so the page never jumps between white and dark.
+
+- **Colours:** page `#030D18`; cards `#0E1C2E` to `#0A1726` with a thin amber border (`rgba(240,164,65,.38)`); headings `#F1F3F6`; body text `#AEB8C6`; muted `#8592A5`; accent amber `#F0A441`.
+- **Inspiration:** the comfort of LEJIEND's dark pages (one surface, soft off-white text, cards lifted by a thin warm border). The accent is amber, not their gold, and none of their decorations (light arcs, moving text) are used.
+- **Buttons:** flat amber, no gradient. No small uppercase labels above section titles.
+- **Headline:** "I've built the systems. Now I'm learning what their data can tell us." Modest on purpose, in my own voice.
+- **Still to do:** real About Me photo (`img/about-photo.jpg`) and real project screenshots in place of the "Illustration" thumbnails.
