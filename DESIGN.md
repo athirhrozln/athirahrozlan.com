@@ -90,7 +90,7 @@ The whole site, including the case study, now uses one dark theme. There is no l
 - **Inspiration:** the comfort of LEJIEND's dark pages (one surface, soft off-white text, cards lifted by a thin warm border). The accent is amber, not their gold, and none of their decorations (light arcs, moving text) are used.
 - **Buttons:** flat amber, no gradient. No small uppercase labels above section titles.
 - **Headline:** "I've built the systems. Now I'm learning what their data can tell us." Modest on purpose, in my own voice.
-- **Still to do:** real About Me photo (`img/about-photo.jpg`) and real project screenshots in place of the "Illustration" thumbnails.
+- **Still to do:** real project screenshots in place of the "Illustration" thumbnails. (About Me photo added 6 Dec 2026: LIMA'23, square 1000x1000.)
 - **Background pattern (home page):** faint circuit traces in the top right (right-angle lines with small square nodes, a few in amber), fading out towards the bottom. Chosen because it hints at systems and IoT; a plain grid was avoided because it looks like LEJIEND, and scattered dots looked like stars.
 - **Proof card highlight (6 Dec 2026):** the three numbers use a bright cyan-to-blue gradient (`#7DF3FF` to `#3BA4FF`) at 33px, with a matching thin border on the card. Cyan is the brightest colour on the dark navy and sits opposite the amber, so the numbers are the second thing a recruiter sees after the headline.
 - **Desktop sizing (6 Dec 2026):** on screens 1100px and wider the page is 1240px wide and type is larger (headline up to 68px, intro 21px, proof numbers 38px). Phones keep their own sizes.
